@@ -11,6 +11,11 @@ the MIT License (LICENSE). Desktop packages use the mixed-license identifier
 - **MyGo** (github.com/egoist/mygo), vendored in `third_party/mygo`, MIT
   License (`third_party/mygo/LICENSE`).
 - **Ghostty's libghostty-vt**, through MyGo's terminal plugin, MIT License.
+- **Microsoft's ConPTY** (`conpty.dll` and `OpenConsole.exe` of the NuGet
+  package Microsoft.Windows.Console.ConPTY 1.25.261109001, from
+  github.com/microsoft/terminal), © Microsoft Corporation, MIT License
+  (`internal/conpty/LICENSE`): the Windows app carries it, unmodified and
+  signed by Microsoft, to run its sessions' consoles (`internal/conpty`).
 - **Lucide** (ISC, with MIT-licensed Feather icons) and **Font Awesome Free**
   brand glyphs (CC BY 4.0). The manifests and notices in
   `internal/app/icons/assets/icons/` and `site/assets/icons/` identify the

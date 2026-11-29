@@ -3,6 +3,13 @@
 QuaRex's releases. QuaRex began from GoRex 0.18.0, whose changelog is in
 GoRex's repository (si-mods/gorex).
 
+## 0.6.14
+
+* Arabic with harakat keeps every letter in Claude Code on Windows. Windows' own console counted each haraka as a column of its own, so Claude Code's cursor moves overwrote letters and spaces before QuaRex ever saw them: «وَيَسِّرْ لِي أَمْرِي» showed as «يرِمْيلِرْسِّيand». QuaRex now runs its Windows sessions in Microsoft's current console host (ConPTY, the one Windows Terminal ships), which counts text as QuaRex does and passes a program's output through as written. Tabs opened before the update keep the old console until you open them again.
+* Typing Arabic behaves as it does in Notepad. The cursor stands after the last character you typed, a full stop, a comma or a space included, where it stopped before them. In Claude Code's prompt a space typed after an English word no longer turns the line around and throws the cursor into its middle. Left and Right move one character at a press in reading order, swapped in a right-to-left line, instead of sending Claude Code several presses for one, which it drew one by one. The prompt's ❯ no longer flips to ❮ beside Arabic.
+* Arabic words stand their font's own space apart, as in Notepad: each space took a whole cell, about two letters wide, which read as extra spaces in pasted or dictated Arabic.
+* In the app's text fields on Windows (tab names, the command palette, find), the arrows move one character at a press in reading order and the caret stands where your keyboard's language types next, as in Notepad.
+
 ## 0.6.13
 
 * Lines of output that start in Arabic or Hebrew show from the right by default (Settings › Terminal › Right-to-left lines), their punctuation where it reads; full-screen programs such as vim, less and htop keep their layout unless they ask for it. A shell's prompt stays on the left when a command starts in Arabic, and Arabic typed at the prompt no longer turns round mid-word.

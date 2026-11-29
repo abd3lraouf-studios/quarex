@@ -106,12 +106,12 @@ wins over `-s`. An ambiguous target exits 3. `rename` gives a pane a label.
   starts the same shell.
 - The app's actions `tab.new`, `pane.split.right` and `pane.split.down`
   (`quarex action run`, Lua's `quarex.invoke`, a keymap binding's `args`)
-  take `host` (a saved host's name or id, or `local`), `profile` (a row of
-  the picker: its id as `shell:pwsh`, `profile:ID`, `ssh:m4`, `browser` or
-  `note`, the id's last part, or its title), `shell` (the same, or a
-  program's command line) and `dir`. With none, the user's own key opens
-  the picker of machines and terminals; a script or a client never sees
-  it, and opens the focused pane's terminal on its machine.
+  take `host` (a saved host's name or id, or `local`), `profile` (what a
+  machine can open: its id as `shell:pwsh`, `profile:ID`, `ssh:m4`,
+  `browser` or `note`, the id's last part, or its title), `shell` (the
+  same, or a program's command line) and `dir`. With none, they open the
+  default shell of the focused pane's machine in its folder, as the
+  user's own keys do.
   `quarex action run pane.split.right host=office-mac shell=zsh` splits the
   focused pane with zsh on the host office-mac. `quake.toggle` shows or
   hides the quake terminal.
@@ -198,17 +198,24 @@ wins over `-s`. An ambiguous target exits 3. `rename` gives a pane a label.
 
 `quarex ui` drives and reads the QuaRex app itself, as a user does and
 sees, so tests and tools need nothing outside QuaRex. `quarex test` runs an
-app of its own for that, apart from the one you use:
+app of its own for that, QuaRex Test, apart from the one you use: its own
+name, a teal TEST icon and a teal window (`--plain` keeps the spaces'
+colors), its files in its directory, and no updates:
 
 ```sh
-quarex test start --dir /tmp/qxt     # prints QUAREX_DIR=/tmp/qxt; set it for the commands below
-quarex ui wait --stable              # until the focused terminal draws the same twice
-quarex ui paste 'مرحبا بالعالم'       # the clipboard, then Paste, through the window
-quarex ui type ' ok'                 # typed text
-quarex ui key Enter                  # keys as accelerators: Left, Shift+Tab, CmdOrCtrl+V
-quarex ui render                     # JSON: each row, where each column shows, the cursor and the selection
-quarex test stop --clean
+quarex test start --dir /tmp/qxt               # prints QUAREX_DIR=/tmp/qxt
+quarex ui wait --stable --dir /tmp/qxt         # until the focused terminal draws the same twice
+quarex ui paste 'مرحبا بالعالم' --dir /tmp/qxt  # the clipboard, then Paste, through the window
+quarex ui type ' ok' --dir /tmp/qxt            # typed text
+quarex ui key Enter --dir /tmp/qxt             # keys as accelerators: Left, Shift+Tab, CmdOrCtrl+V
+quarex ui render --dir /tmp/qxt                # JSON: each row, where each column shows, the cursor and the selection
+quarex test stop --dir /tmp/qxt --clean
 ```
+
+- `--dir`, or `QUAREX_DIR`, names the test app. Without either, input
+  (`focus`, `key`, `type`, `paste`, `click`, `drag`, `size`, `input`) is
+  refused, as it would reach the app in use; `--installed` sends it there
+  on purpose. Reading (`state`, `render`, `text`, `shot`, `wait`) is not.
 
 - `state` lists the windows, spaces and tabs; `render` what a terminal
   drew: its rows' text, how right-to-left text is laid out, where each

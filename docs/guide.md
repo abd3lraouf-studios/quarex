@@ -9,23 +9,16 @@ Installing it is in the [README](../README.md).
   with its program's icon, name and directory in its header, and buttons to
   split right, split down, zoom and close. Drag the gaps between panes to
   resize them (double-click resets a split to half).
-- **Pick the machine and the terminal.** Split Right, Split Down and New
-  Tab (their keys, the panes' buttons, the title bar's +, the palette) ask
-  which machine the new pane runs on, this one or any connected host, and
-  what it runs there: the machine's shells (PowerShell, Command Prompt, Git
-  Bash, WSL distributions, zsh, bash, fish…), Windows Terminal's profiles,
-  your own profiles, the SSH hosts of its `~/.ssh/config`, or on this
-  machine a browser or a note. It opens on the machine and the terminal
-  you opened last (marked Recent), else the focused pane's; ← → switch the
-  machine, ↑ ↓ the terminal, typing filters, Enter opens, and Delete or a
-  row's eye button hides a row you never use (the footer shows the hidden
-  ones again, as Settings › Terminal does). One tab holds panes of several
+- **Split and New Tab open at once.** Split Right, Split Down and New Tab
+  (their keys, the panes' buttons, the title bar's +, the palette) open
+  the default shell of the focused pane's machine in that pane's folder,
+  without asking. Settings › Profiles chooses the default shell and edits
+  your profiles: a name, a command line, a starting directory, and the
+  machines it is offered on; a script opens one by name (see the command
+  line's `pane.split.*` and `tab.new`). One tab holds panes of several
   machines, each pane's header saying its machine, and the title bar's
   machine chip follows the focused pane, its panel listing every machine
-  with New Tab and Split buttons. Settings › Terminal turns the picker off
-  (Split then opens the focused pane's terminal at once), hides Windows
-  Terminal's profiles or the SSH hosts, and edits your profiles: a name, a
-  command line, a starting directory, and the machines it is offered on.
+  with New Tab and Split buttons.
 - **SSH by the best route.** An SSH host of this machine (its
   `~/.ssh/config`) opens on the local network where the host answers
   there, and over Tailscale where it does not, as away from home: QuaRex is
@@ -89,7 +82,12 @@ Installing it is in the [README](../README.md).
   (F9 to F12, Ctrl+` or Alt+`, Ctrl+Space…), the height (30 % to the whole
   screen), the screen, whether it hides as QuaRex loses the focus, the tray
   icon, and starting at login, which the installed app turns on the first
-  time, its windows staying closed till you ask for one. It drops on the
+  time, its windows staying closed till you ask for one. With the quake
+  terminal on, opening QuaRex opens no window either: it waits in the menu
+  bar (the tray on Windows and Linux), and the Dock icon, the tray icon or
+  opening it again brings your windows back. Settings › General › At launch
+  and At login choose instead to open a window or drop the quake terminal.
+  It drops on the
   pane that needs you, an agent waiting for an answer first; with hiding on,
   it can stay down while an agent works there and go up once it is done;
   it can open in the folder of the File Explorer or code editor window you

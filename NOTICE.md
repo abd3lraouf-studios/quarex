@@ -19,7 +19,7 @@ the MIT License (LICENSE). Desktop packages use the mixed-license identifier
 - **Lucide** (ISC, with MIT-licensed Feather icons) and **Font Awesome Free**
   brand glyphs (CC BY 4.0). The manifests and notices in
   `internal/app/icons/assets/icons/` and `site/assets/icons/` identify the
-  individual assets. The desktop terminal picker and mobile also use
+  individual assets. The desktop app and mobile also use
   selected Font Awesome Pro glyphs under their own terms (see
   `internal/app/icons/assets/icons/SOURCES.md` and
   `mobile/assets/pane-icons/SOURCES.md`).

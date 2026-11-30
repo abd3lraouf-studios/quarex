@@ -3,6 +3,10 @@
 QuaRex's releases. QuaRex began from GoRex 0.18.0, whose changelog is in
 GoRex's repository (si-mods/gorex).
 
+## 0.6.19
+
+* A terminal's text size chip opens a menu: the size in points, the zooms from 75% to 300% with yours checked, then Bigger, Smaller and Actual Size with their keys.
+
 ## 0.6.18
 
 * Splitting moves as one motion. The panes beside a split make room as the new one opens, all landing with the light in about 200 ms; none slides under another, and a pane split into a folder group slides down under the group's bar instead of jumping.

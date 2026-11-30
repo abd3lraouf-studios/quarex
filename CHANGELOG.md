@@ -3,6 +3,12 @@
 QuaRex's releases. QuaRex began from GoRex 0.18.0, whose changelog is in
 GoRex's repository (si-mods/gorex).
 
+## 0.6.17
+
+* A review round runs in any shell. QuaRex starts the round in the review pane by QuaRex's own path, quoted for the pane's shell, so it works in an MSYS2 bash (whose login drops QuaRex from PATH) as in cmd, PowerShell, Git Bash and the shells of macOS and Linux, and Ctrl-C in a cmd review pane no longer asks "Terminate batch job?". A review pane showing a full-screen program, as vim or less, is refused rather than typed into.
+* Windows: cmd panes show their own prompt again when QuaRex was started from a shell that exports one of its own (as zsh's powerlevel10k does); a prompt you set for cmd in Windows' environment settings still applies.
+* Windows: with MSYS2's git first on PATH (a QuaRex started from MSYS2's zsh or bash), teleporting a pane works again, a review reads the right repository folder, and a pane in a linked worktree shows its branch.
+
 ## 0.6.16
 
 * A second model reviews Claude Code's plan before it reaches you. `quarex pair ~/code/app` opens a space with Claude on the left and a review pane on the right; Claude sends each plan to the reviewer (Codex by default, Claude, or any command), reads its findings, fixes the plan, and can't leave plan mode until the reviewer says SHIP to that exact text. After coding, the change gets its own audit before Claude says it's done. The review pane's badge shows the round and the verdict. `quarex review` drives it from the command line, and the MCP tools from an agent (docs: review.md).

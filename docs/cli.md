@@ -82,7 +82,7 @@ quarex pair [DIR] [--reviewer codex|claude|CMD] [--name NAME] [-- PLANNER...]
 quarex review round|wait|check|skip|diff|status|show|exec ...
 quarex run [--json] [--dir DIR] -- COMMAND...
 quarex events
-quarex hosts [ls] [--json]
+quarex hosts [ls] [--json] | hosts rename MACHINE NAME
 quarex skill show|setup|status|remove [--agent NAME] [--project] [--dry-run] [--json]
 quarex remote status [--json] | remote control on|off
 quarex server restart | upgrade
@@ -204,7 +204,14 @@ Each is matched in this order, the first kind that matches winning:
   kept connection, and how many seconds it has been attached.
 - `hosts` lists saved remote hosts, each by its name and the alias it was
   given in QuaRex, if any, its routes (`tailscale`, `ssh`) and its SSH
-  host; addresses stay hidden. A host of SSH alone is listed too.
+  host; addresses stay hidden. A host of SSH alone is listed too. With
+  `--json`, `given` is the name the host's own user gave that machine.
+- `hosts rename MACHINE NAME` names a machine. `local` is this one: its
+  server keeps the name, and every computer and phone connected to it
+  shows it, no window needed. Any other is a saved host, by its name,
+  alias or ID: the open QuaRex window keeps NAME as its alias, shown on
+  this computer only. `""` gives the machine its own name back. `-S` and
+  the launch picker match these names too.
 - `remote status` shows the local server's remote access without its
   address; `remote control on|off` lets paired clients run app actions
   through the window. It applies to every paired client and every member

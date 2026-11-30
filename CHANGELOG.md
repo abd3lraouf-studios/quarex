@@ -3,6 +3,18 @@
 QuaRex's releases. QuaRex began from GoRex 0.18.0, whose changelog is in
 GoRex's repository (si-mods/gorex).
 
+## 0.6.18
+
+* Splitting moves as one motion. The panes beside a split make room as the new one opens, all landing with the light in about 200 ms; none slides under another, and a pane split into a folder group slides down under the group's bar instead of jumping.
+* Switching tabs keeps every pane and folder group where it belongs from the first frame. On Windows the group's frame no longer shows 40 px off, or over the title bar's top left as a split moves a pane.
+* The cursor's light is seen to fly: it leaves from rest and lands softly, even at 60 frames a second, and the pane it leaves no longer flashes a white outline.
+* A tab's card comes out of its tab as Liquid Glass: it swells out from under the tab, joined to it, pulls away and hangs just below, and slides back in as it goes. It no longer sits over the tab.
+* Many tabs keep their icon, the start of their name and their close button. Past that the tab bar scrolls: a slider under the tabs, a swipe or your mouse wheel, and ‹ › buttons that show the next page; tabs fade at the ends where more continue, and the active one always comes into view.
+* The spaces indicator in the title bar is its icon alone; its name shows on hover.
+* Name your machines. Each machine has a display name every connected computer and phone shows; rename one from its panel or Settings › Machines, where every machine is now one row with its state and actions.
+* The quake terminal hides as soon as another window takes the keyboard, Settings included.
+* Windows: a port of an ssh pane's machine is forwarded by the pane's own ssh, and a lost connection says so plainly.
+
 ## 0.6.17
 
 * A review round runs in any shell. QuaRex starts the round in the review pane by QuaRex's own path, quoted for the pane's shell, so it works in an MSYS2 bash (whose login drops QuaRex from PATH) as in cmd, PowerShell, Git Bash and the shells of macOS and Linux, and Ctrl-C in a cmd review pane no longer asks "Terminate batch job?". A review pane showing a full-screen program, as vim or less, is refused rather than typed into.

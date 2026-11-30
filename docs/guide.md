@@ -110,8 +110,13 @@ Installing it is in the [README](../README.md).
   that shows a web page in the system's web view: an address field, back,
   forward and reload in its header, and the page's title on its tab. The
   page lives while its tab does, and opens again at its URL when QuaRex
-  starts. A browser pane belongs to this machine, so a remote tab takes
-  none, and Find searches terminals alone. It opens http and https pages,
+  starts. A browser pane belongs to this machine, and Find searches
+  terminals alone; but one split from a pane of another machine shows
+  that machine's localhost: `localhost:3000` typed there opens its port
+  3000, forwarded here (the same port when it is free), and the machine's
+  panel lists it under Ports, with Open, Stop, and a field that forwards
+  another port and opens it beside. The pane opens again through that
+  machine once it connects. It opens http and https pages,
   and this machine's files: type a path (`C:\site\index.html`,
   `/home/me/site/index.html`, `~/site/index.html`, quoted or not) or a
   `file:` URL, and the file opens with the files beside it, its styles,
@@ -218,7 +223,7 @@ Installing it is in the [README](../README.md).
   every box back into the tab's splits. It may change or go away.
 - **Host chip** with the machine's name and model; its popover shows the
   chip, memory, OS and the session server, and a remote host that is not
-  connected with a button to Settings › Remote (Add Remote Host… while
+  connected with a button to Settings › Machines (Add Machine… while
   none is saved).
 - **Command palette** (⇧⌘P, Ctrl+Shift+P, or the ⌘ button): every command, and every pane
   to jump to, fuzzy-matched.
@@ -270,14 +275,19 @@ CLI, copies its own selection.
 
 Settings… (⌘, on macOS, Ctrl+, elsewhere; the gear in the title bar or at
 the sidebar's foot, the app menu on macOS and the Shell menu elsewhere, and
-the command palette) opens a window of its own with a sidebar of sections: Appearance (light,
+the command palette) opens a window of its own with a sidebar of sections: Server (the
+session server's machine, its terminals, uptime and clients, with
+Restart and End All; with machines added, a row above it picks which
+machine it shows, a remote one read-only), Appearance (light,
 dark or system; tab placement; pane headers; animation style; text size;
 language), Terminal (font, cursor style and blink, copy on
 selection; what Split and New Tab ask, and your profiles), Quake (see
 [Quake terminal](#what-it-does)), Theme (any of Ghostty's themes, or follow the config),
-Keyboard (view, record and reset shortcuts), Remote Access (see
-[Remote access](#remote-access) and [Remote hosts](#remote-hosts)),
-Machines (see [Remote hosts](#remote-hosts) and [System Tailscale](#system-tailscale-desktop))
+Keyboard (view, record and reset shortcuts), Machines (see
+[Remote access](#remote-access), [Remote hosts](#remote-hosts) and
+[System Tailscale](#system-tailscale-desktop); its Advanced row holds this
+machine's key and address, Rex's local network access, the Tailscale
+control server and the network)
 and About (version, Check for Updates…).
 The choices go to `settings.json`, as do the sidebar's width and whether
 it is hidden.
@@ -328,7 +338,7 @@ request shows its name and fingerprint, to Approve or Reject), the list
 of allowed clients (revoke one, or add one by name and public key), this
 machine's own key and its fingerprint, and, while listening, the address,
 hidden until you show it, with Copy and Regenerate (which asks first). The
-page asks the server every two seconds while it shows. Its Remote Hosts
+page asks the server every two seconds while it shows. Its Your machines
 group is the other side: the machines this one connects to (see
 [Remote hosts](#remote-hosts)).
 
@@ -400,7 +410,7 @@ lists the Ghostty options it ignores.
 
 On macOS and Linux, QuaRex uses an existing, running system Tailscale
 client to discover QuaRex hosts and connect to their terminals. Devices
-with the same Tailscale user in the same tailnet appear in Remote Hosts
+with the same Tailscale user in the same tailnet appear in Your machines
 once they have a compatible QuaRex server and Tailscale policy allows
 TCP port 7464. Click Connect on a host to open or reattach to a session.
 The server only listens on its Tailscale interface and checks each
@@ -444,12 +454,34 @@ forgotten when the window closes. They are never saved.
 
 On one local network there is no address to copy. A server with remote
 access on tells the network it is there (Bonjour, `_quarex-pair._tcp`:
-its computer's name and system, never its address), and Settings › Remote
-› Remote Hosts → Add Remote Host… lists it under On this network. While
-its pairing window is open the server shows a pairing code, six digits
-(the Remote page's pairing card, or `quarex remote pair start`). Pair,
-on the other machine, asks for that code and gives it to the server for
-its address. Both ends prove they know the code without sending it (a
+its computer's name and system, never its address), and Settings › Machines
+lists it under Nearby, while the page shows, with Connect.
+
+Connect asks that computer to let this one connect. Its window asks
+there, *name wants to connect*, with six digits, and this one's sheet
+shows six digits too: when they match, Allow there adds this computer
+to its allowed devices and sends its address back, sealed; this one is
+added under Your machines and opens in a tab as it connects. Deny, or
+no answer in two minutes, adds nothing. The digits come from a key
+exchange whose asking side commits to its half first, so a device in
+the middle cannot make both screens show the same digits. A saved
+machine that refuses this one (a revoke, a new address there) shows
+Pair Again while it is nearby, which asks the same way.
+
+Nearby lists, after them, the computers that answer SSH (Bonjour,
+`_ssh._tcp`: a Mac with Remote Login on, a Linux with Avahi), with
+Connect over SSH: it checks the computer as Add Machine… does for an SSH
+host, and adds it, opening a tab as it connects. Where QuaRex is not
+installed there, Install QuaRex There opens a terminal that runs its
+installer over SSH (the release's `install.sh`, which checks the
+archive's signature); Try Again adds it once it says Done. A key or a
+password to set up opens an SSH terminal the same way.
+
+A QuaRex of before requests to connect asks for its pairing code
+instead. While its pairing window is open the server shows a pairing
+code, six digits (Settings › Machines' pairing card, or `quarex remote
+pair start`). Connect, on the other machine, asks for that code and
+gives it to the server for its address. Both ends prove they know the code without sending it (a
 PAKE, CPace), and the address comes back under the key they then share:
 nothing that crosses the network tells the code or the address; a
 device that does not know the code gets nothing, and has eight guesses
@@ -472,11 +504,11 @@ What to know before turning it on:
   sharing itself. Trust it as you would an SSH key.
 - A device that logs in here over SSH connects without pairing: SSH's
   keys decide who it is, not the allowlist, and revoking a key on the
-  Remote page does not end its SSH access. It is a remote client as any
+  Machines page does not end its SSH access. It is a remote client as any
   other, with what Share open terminals gives it, never this machine's
   own rights; it speaks as the key it has here over Tailscale, so the
   sessions it opened are its own by either route.
-- Share open terminals (Settings › Remote, off by default, kept in
+- Share open terminals (Settings › Machines, off by default, kept in
   `remote.json`) decides what else a client sees. Off, each client lists,
   attaches to, resizes and kills only the sessions it created; the others
   (this machine's window's, other clients') are refused. On, every allowed
@@ -513,12 +545,12 @@ themselves: never logged, never written anywhere wider than the
 member's own state.
 
 Joining is manual, for any coordinator a user runs themselves: in
-Settings › Remote (remote access on), paste the join URL the
+Settings › Machines (remote access on), paste the join URL the
 coordinator printed and its network key (`remotectl join URL KEY
 [NAME]` does the same without the app). The server then asks the
 coordinator every half minute: members come and go with its directory,
 their addresses become this machine's remote hosts by themselves
-(Settings › Remote › Remote Hosts shows them without Remove, for the directory,
+(Settings › Machines › Your machines shows them without Remove, for the directory,
 not a hand, decides), and a member removed there — `gcoord kick` on
 the coordinator, or Remove on the network card — loses its
 connections on every machine within its next ask. Leaving the network
@@ -531,7 +563,7 @@ coordinator; a machine in a network never needs it.
 Remote clients pair by name and keep their key and created/last-seen
 times; a client's hello names its principal, `quarex clients` lists the
 live attachments with their principal and age, and `quarex ls` shows the
-principal that owns each session. Settings › Remote
+principal that owns each session. Settings › Machines
 Hosts can share this window's layout read-only, and each allowed client
 can be given all sessions, and the layout with them, or only the
 sessions it opened; the shared layout is filtered to sessions that client
@@ -543,18 +575,52 @@ A session attached by several clients takes the size of the one the
 user's focus is on, if that machine had input in the last minute; see
 docs/session-size.md.
 
+A host that shares its layout shows its spaces as spaces: its first
+space's tabs open in the window, beside this machine's, and each other
+space opens in a workspace of its own here, named for it and the host
+(*builds · office-mac*) in its color, which keeps following its name
+there until it is renamed here.
+
+A pane of another machine works as one of this machine's where it can:
+a path or a link it prints opens here (a file downloaded first, a
+localhost link through a port forwarded here), and its menu adds Open on
+*machine* and, for a path, Show in Folder on *machine*, which open it
+there, in that machine's own apps, as its user sitting at it would; a
+folder group of its panes shows its folder there the same way.
+
+Each machine of Your machines chooses its Default shell, the one its
+new panes start when none is named (Automatic: its own default), as
+Profiles chooses this machine's. Settings › Integrations, with machines
+connected, picks the machine whose coding agents it sets up: another's
+are set up by its server, as its user would there. Settings › Quake ›
+Terminals open on puts the quake terminal's new terminals on a machine
+(this one while that machine is not connected). Add Machine… lists, after
+the aliases of `~/.ssh/config`, the hosts `~/.ssh/known_hosts` names in
+clear. A folder group of another machine's panes shows its branch, as
+that machine reads it, and Restart Pane starts the shell the pane ran,
+where it ran.
+
+The `quarex` command in a pane of another machine talks to that
+machine's server, as the pane's session runs there; what it asks of its
+own pane is this window's to make, as the pane shows here: `quarex
+split`, a new tab after it, focus, zoom, rename and close go from that
+machine's server to this window (it hands the client that opened the
+session its commands, while that client takes them), so a coding agent
+there splits its pane here. They act on that machine's panes only: a
+machine this one connects to never types into, nor opens, this one's.
+
 For a Linux service shared by several paired clients, see
 docs/shared-server.md. Per-user isolation and
 PAM login are a separate proposal: docs/login-server-rfc.md.
 
-Settings › Remote › Remote Hosts connects this machine to other machines' session
+Settings › Machines › Your machines connects this machine to other machines' session
 servers, whose sessions then open in tabs of the window beside its own.
-Add Remote Host… asks for the host's address (the one its Settings ›
+Add Machine… asks for the host's address (the one its Settings ›
 Remote shows; the field hides it), a name for it, and the name this
 machine pairs as (the computer's name, at first):
 
 1. On the host, turn remote access on and Start pairing.
-2. On this machine, Add Remote Host… with its address. A host that allows
+2. On this machine, Add Machine… with its address. A host that allows
    this machine already is saved at once; otherwise QuaRex asks to pair
    and shows this machine's fingerprint.
 3. On the host, approve the request that shows the same fingerprint. The
@@ -609,7 +675,7 @@ as on a computer whose Tailscale is stopped. SSH… on a host's row in
 Settings › Machines gives it an SSH host, an alias of `~/.ssh/config` or
 `user@host[:port]`, and Connect with: Automatic, Tailscale alone, or SSH
 alone, which never falls back. Check tries it once and says what it
-found. Add Remote Host… lists the hosts of the SSH configuration under
+found. Add Machine… lists the hosts of the SSH configuration under
 Over SSH: adding one needs no pairing, and one whose server is a saved
 host's becomes that host's route.
 
@@ -703,7 +769,7 @@ rootshell, limits and troubleshooting: docs/rootshell.md.
 
 ## QuaRex on mobile
 
-On the computer, turn on **Remote Access** in Settings › Remote and choose
+On the computer, turn on **Remote access** in Settings › Machines and choose
 **Pair Mobile Device**. Open the QR scanner in QuaRex on your phone or
 tablet and scan the code. Approve the matching request on the computer and
 enable **All sessions** for the device if it should open existing
@@ -726,7 +792,7 @@ Notifications and separate light and dark themes are available in Settings.
 
 Rex's own apps, the iPhone one among them, connect to QuaRex as to a Rex
 server: the QuaRex server serves Rex's API (revision 11), on the local
-network through opt-in **Legacy LAN access** (Settings › Remote), and on the tailnet
+network through opt-in **Legacy LAN access** (Settings › Machines), and on the tailnet
 through a Tailscale device of its own. A space is
 a Rex session, a tab a window, a pane a block, and a floating pane a
 floating layer; terminals stream as Ghostty snapshots, as Rex's do. Setup,

@@ -3,6 +3,16 @@
 QuaRex's releases. QuaRex began from GoRex 0.18.0, whose changelog is in
 GoRex's repository (si-mods/gorex).
 
+## 0.6.15
+
+* Your other computers, in one place. Settings › Machines holds what Remote Access and Machines held: Your machines, Nearby, Let others connect, and an Advanced row for the rest. Nearby lists the computers on your network with QuaRex as soon as the page opens, and those that answer SSH (a Mac with Remote Login on, a Linux with Avahi).
+* Connect to a nearby computer in one click. Connect asks it, and it shows "your computer wants to connect" with six digits that your screen shows too: Allow there, when they match, and the computer opens in a tab here. No pairing window to open first, no code to type. A computer that no longer lets yours in shows Pair Again while it is nearby. One reached over SSH without QuaRex offers Install QuaRex There, which runs its installer in an SSH terminal.
+* Another computer's panes work as yours. A browser pane split beside one of its panes shows its localhost (localhost:3000 opens its port 3000), and its machine panel lists its forwarded ports with Open and Stop. Its paths and links open on it too (Open on, Show in Folder on), and a pane teleports from it to this computer or to another. `quarex split`, `rename` and the rest, run in one of its panes, act on that pane in your window, so an agent there splits its own pane.
+* Settings › Server shows any of your computers: its uptime, memory, terminals and clients. Each computer has its own default shell, Settings › Integrations sets up the coding agents of any of them, and the quake terminal can open its terminals on one. A computer's spaces show as spaces of yours, named for it. Add Machine… lists the hosts your SSH knows.
+* Split and New Tab open a terminal at once; the picker that asked first is gone. Tabs show their whole title, a tab rested on shows a card of its panes, and a pane's buttons show under the pointer. Notifications look like macOS 26's banners, and a click on one opens its pane again.
+* Shift+Enter types a new line in zsh and bash, and Enter, Escape or Tab with a modifier, or after a program crashed, type nothing stray. A program scrolling a log redraws only its new line.
+* With the quake terminal on, opening QuaRex no longer opens a window: it waits in the menu bar (the tray on Windows and Linux), and says so the first time. Your windows come back from the Dock icon, the tray icon, or by opening QuaRex again. Settings › General › At launch picks what opening it shows: a window, nothing, or the quake terminal; At login, which replaces Open a window at login, picks the same for a start at login. The first launch on a new machine still opens its window.
+
 ## 0.6.14
 
 * Arabic with harakat keeps every letter in Claude Code on Windows. Windows' own console counted each haraka as a column of its own, so Claude Code's cursor moves overwrote letters and spaces before QuaRex ever saw them: «وَيَسِّرْ لِي أَمْرِي» showed as «يرِمْيلِرْسِّيand». QuaRex now runs its Windows sessions in Microsoft's current console host (ConPTY, the one Windows Terminal ships), which counts text as QuaRex does and passes a program's output through as written. Tabs opened before the update keep the old console until you open them again.

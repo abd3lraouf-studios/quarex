@@ -39,9 +39,10 @@ An agent started elsewhere names its panes.
 
 ## Naming things
 
-- **A pane** is named by its session ID, a pane, tab or space name, a
-  position in `list_sessions` (1 is the first), or the end of an ID (4 or
-  more characters); an ambiguous name is refused.
+- **A pane** is named by its session ID, a pane, tab or space name (in
+  any case), a position in `list_sessions` (1 is the first), or the end of
+  an ID (4 or more characters); an ambiguous name is refused, with each
+  match: its name, short ID, space and tab.
 - **A tab** by its ID or its name, or by a pane of it.
 - **A space** by its ID or its name.
 
@@ -80,6 +81,8 @@ An agent started elsewhere names its panes.
 | `list_actions`, `run_action`, `get_keymap` | the app's actions, by name, with arguments; the keys bound |
 | `list_shells`, `list_hosts`, `list_clients`, `server_info` | the machine's shells, the saved hosts, the clients attached, the server |
 | `reload_config` | the window reads its configuration again |
+| `get_settings`, `describe_setting` | the app's settings, one by its path, and what a key takes |
+| `change_settings`, `reset_settings` | changes settings by path, checked, all at once; back to the defaults, or a whole file's |
 | `teleport_pane` | moves a pane's work to a saved host (teleport.md) |
 
 `quarex mcp tools` prints the same list from the binary, with every

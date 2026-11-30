@@ -3,6 +3,17 @@
 QuaRex's releases. QuaRex began from GoRex 0.18.0, whose changelog is in
 GoRex's repository (si-mods/gorex).
 
+## 0.6.16
+
+* A second model reviews Claude Code's plan before it reaches you. `quarex pair ~/code/app` opens a space with Claude on the left and a review pane on the right; Claude sends each plan to the reviewer (Codex by default, Claude, or any command), reads its findings, fixes the plan, and can't leave plan mode until the reviewer says SHIP to that exact text. After coding, the change gets its own audit before Claude says it's done. The review pane's badge shows the round and the verdict. `quarex review` drives it from the command line, and the MCP tools from an agent (docs: review.md).
+* Name any pane the way Rex does. `-s` picks a space, `-w` a tab in it and `-b` a pane in that, each by its ID, its name in any case, its place, or the end of its ID; `-w 2` is your space's second tab. A name that fits two panes lists them and changes nothing. New commands: `quarex focus`, `zoom`, `swap`, `move`, and `block ls`, `inspect`, `focus`, `rename`, `close`. `quarex ls` shows each pane's name, space and tab, with short IDs; a script that read IDs with `ls --short` uses `-q` now.
+* `quarex settings` reads and changes every setting from the command line, checked before anything changes, and the MCP server can too. An edit made to settings.json from outside is no longer overwritten by the app.
+* Open a terminal as the machine's administrator: New Admin Tab in the Shell menu and the palette, Run as Administrator on a profile, or `--admin` on `quarex new` and `split`. Windows asks in its own prompt; macOS and Linux ask for your password in the pane.
+* Focus moves as one light. The cursor, a bead flying between splits, the seam a split cuts and the ring round the focused card are one light that lands in one beat, quicker than before. A close folds into its seam, a pane that needs you holds an ember on its rim, and closing a split shares its room evenly among the panes beside it.
+* Typing on macOS no longer waits for each key to go up: letters show as you press them again, about 8 ms instead of up to a second.
+* A new split shows in the next frame, about 11 ms after you make it, and the layout saves faster.
+* Windows: a new pane no longer opens with its first lines scrolled out of sight or a blank screen; its terminal now lays out the session's first screen at the size it was drawn. A Git Bash pane reads as at its prompt when it is, so commands that wait for a shell to be ready (a review round, `quarex wait --idle`) no longer take it for busy. Ctrl-C in a review pane ends its round cleanly.
+
 ## 0.6.15
 
 * Your other computers, in one place. Settings › Machines holds what Remote Access and Machines held: Your machines, Nearby, Let others connect, and an Advanced row for the rest. Nearby lists the computers on your network with QuaRex as soon as the page opens, and those that answer SSH (a Mac with Remote Login on, a Linux with Avahi).

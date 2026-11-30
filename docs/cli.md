@@ -62,17 +62,24 @@ terminal is on); Settings › General turns them off.
 ## Commands
 
 ```sh
-quarex ls [--json]
+quarex ls [-q] [--short=false] [--json]
 quarex clients [--json]
 quarex [-S HOST] layout [--json]
-quarex new [--dir DIR] [--shell SHELL] [--json] [-- COMMAND...]
-quarex split [-s SESSION] [--down] [--dir DIR] [--shell SHELL] [-- COMMAND...]
+quarex new [--dir DIR] [--shell SHELL] [--admin] [--json] [-- COMMAND...]
+quarex split [TARGET] [--down] [--dir DIR] [--shell SHELL] [--admin] [-- COMMAND...]
 quarex [-S HOST] shells [--json]
-quarex close [-s SESSION] [--tab]
-quarex rename [-s SESSION] NAME
-quarex send [-s SESSION] [--enter] [--json] TEXT...
-quarex capture [-s SESSION] [--history BYTES] [--raw] [--json]
-quarex wait [-s SESSION] [--json] (--exit | --idle | --status STATE | --contains TEXT) [--timeout D]
+quarex close [TARGET] [--tab]
+quarex rename [TARGET] NAME
+quarex send [TARGET] [--enter] [--json] TEXT...
+quarex capture [TARGET] [--history BYTES] [--raw] [--json]
+quarex wait [TARGET] [--json] (--exit | --idle | --status STATE | --contains TEXT) [--timeout D]
+quarex focus [TARGET] PANE|TAB|left|right|up|down|next|prev [--wrap] [--json]
+quarex zoom [TARGET] [PANE] [--on|--off] [--json]
+quarex swap [TARGET] PANE OTHER [--json]
+quarex move [TARGET] [PANE] right|left|above|below ANCHOR [--ratio PCT] [--json]
+quarex block ls | inspect [PANE] | focus [PANE] | rename [PANE] LABEL | close PANE...
+quarex pair [DIR] [--reviewer codex|claude|CMD] [--name NAME] [-- PLANNER...]
+quarex review round|wait|check|skip|diff|status|show|exec ...
 quarex run [--json] [--dir DIR] -- COMMAND...
 quarex events
 quarex hosts [ls] [--json]
@@ -81,6 +88,7 @@ quarex remote status [--json] | remote control on|off
 quarex server restart | upgrade
 quarex update [--auto on|off]
 quarex config path | config check [FILE] | config reload
+quarex [-S HOST] settings list | get | set | unset | reset | import | export | keys | describe | schema | reload
 quarex action run [-s SESSION] [--json] ACTION [KEY=VALUE...]
 quarex float [new|toggle|hide-all|raise|lower|cycle|move|resize|dock] [-s SESSION] [--json] [KEY=VALUE...]
 quarex teleport [--json] PANE HOST
@@ -90,10 +98,60 @@ quarex rex-mirror --session ID --block ID [--label LABEL] [--socket PATH] [--res
 quarex version [--json]
 ```
 
-Targets are a full session ID, a workspace, tab or pane label, a position
-in `ls` (1 is the first), or the end of an ID (at least four characters).
-`-b` chooses a pane label, `-w` a tab label; `-b` wins over `-w`, which
-wins over `-s`. An ambiguous target exits 3. `rename` gives a pane a label.
+### Targets
+
+`TARGET` is `-s SPACE`, `-w TAB` and `-b PANE`, as Rex's `-s`, `-w` and
+`-b` (a Rex session is a QuaRex space, a window a tab, a block a pane).
+Each narrows the one before: `-s` picks a space, `-w` a tab in it, `-b` a
+pane in that.
+
+```sh
+quarex capture -s young-ridge -b logs   # the pane "logs" of the space young-ridge
+quarex send -w 2 --enter 'make test'    # the focused pane of your space's second tab
+quarex focus -s 1 editor                # the pane "editor" of the first space
+```
+
+Each is matched in this order, the first kind that matches winning:
+
+1. A full ID: a space's or a tab's, or a pane's session ID.
+2. A name, in any case.
+3. A place, from 1: of the spaces for `-s`, of the space's tabs for `-w`,
+   of the tab's panes for `-b` (with `-w` only).
+4. The end of an ID, at least four characters, as `ls` prints them
+   (`…65951c`).
+
+- `-s` takes anything `ls` shows too, a pane's session or a tab's name:
+  it means the space that holds it, and alone, as before, that pane.
+- `-w` alone means its tab's focused pane.
+- With no `-s` given, `-w 2` counts the tabs of your own space (the one of
+  `QUAREX_SESSION`), and a name is looked for there first, then in every
+  space.
+- A name that matches more than one pane, tab or space changes nothing,
+  lists each match (name, short ID, `space › tab`) and exits 3.
+- With none, a command acts on `QUAREX_SESSION`, its own pane.
+- A server with no layout (a remote one) knows only sessions: their IDs,
+  places in `ls` and ID endings.
+
+`rename` gives a pane a name.
+
+- `focus` moves the focus to a pane or a tab (a number is a tab's place),
+  or from the pane (its own with none) left, right, up or down, or to the
+  next or previous one in the tab's order. It stops at the edge unless
+  `--wrap`. A pane named as a direction word is named by its ID.
+- `zoom` makes the pane fill its tab (`--on`), stops (`--off`), or turns
+  over.
+- `swap` trades the places of two panes of one tab.
+- `move` puts the pane right, left, above or below ANCHOR, in ANCHOR's tab
+  (another tab's too), with `--ratio` percent of the split (50). Both are
+  in the same window. `-s` and `-w` scope both panes: name one of another
+  tab by its ID.
+- `block` is Rex's name of these for a pane: `block ls` is `ls`, `block
+  inspect` prints a pane's session, name, tab and space.
+- `pair` and `review` run a second model's review of Claude Code's plan in
+  the pane beside it, and gate plan mode on its `SHIP`:
+  review.md.
+- `ls` prints the ends of IDs, as `…65951c`, with each pane's name, space
+  and tab; `--short=false` prints whole IDs and `-q` only them.
 
 - `new` creates a session and prints its ID.
 - `shells` lists the shells of the server's machine, the default one
@@ -104,12 +162,26 @@ wins over `-s`. An ambiguous target exits 3. `rename` gives a pane a label.
   of Unix is a login shell); a command after `--` wins over it. The pane
   keeps it: a restart, or the server starting the layout's sessions again,
   starts the same shell.
+- `--admin` on `new` and `split` runs the pane as its machine's
+  administrator: on Windows its session host starts elevated once the
+  user allows it in Windows' prompt; on macOS and Linux the shell runs as
+  root through `sudo -H` (else `doas`), which asks for the password in the
+  pane, and without the shell's marks, whose environment sudo clears. A
+  restart of the pane starts it as the administrator again; a pane the
+  server starts again after a crash comes back as the user. A remote
+  client may not open one on Windows, whose prompt shows on that machine's
+  own screen. Only what is typed in its window reaches it: `send`, the
+  MCP tools, the Rex API and the `ui` input commands are refused there, so
+  that no script or agent runs a command as root. Its tab and header show
+  a shield.
 - The app's actions `tab.new`, `pane.split.right` and `pane.split.down`
   (`quarex action run`, Lua's `quarex.invoke`, a keymap binding's `args`)
   take `host` (a saved host's name or id, or `local`), `profile` (what a
   machine can open: its id as `shell:pwsh`, `profile:ID`, `ssh:m4`,
   `browser` or `note`, the id's last part, or its title), `shell` (the
-  same, or a program's command line) and `dir`. With none, they open the
+  same, or a program's command line), `dir`, and `admin` (true runs it as
+  the administrator, as `--admin` does; `tab.new_admin`, New Admin Tab,
+  is `tab.new` with it). With none, they open the
   default shell of the focused pane's machine in its folder, as the
   user's own keys do.
   `quarex action run pane.split.right host=office-mac shell=zsh` splits the
@@ -193,6 +265,60 @@ wins over `-s`. An ambiguous target exits 3. `rename` gives a pane a label.
   the new one waits on the host; when the server cannot show the new
   session, as of a host the window does not know, both stay and it exits
   1.
+
+## Settings
+
+`quarex settings` reads and changes the app's settings, the choices of
+its Settings window kept in `settings.json`, one key at a time or many at
+once. Every key the app has is there, read from the app itself, so a new
+setting needs nothing more.
+
+```sh
+quarex settings list [--all] [--state] [--json]   # those set; --all every key
+quarex settings get PATH [--json]
+quarex settings set PATH VALUE [PATH VALUE...] [--force] [--dry-run] [--json]
+quarex settings set --json FILE|- [--force] [--dry-run]
+quarex settings unset PATH...                     # also: reset PATH...
+quarex settings reset --all --yes [--dry-run]
+quarex settings import FILE|- [--dry-run]
+quarex settings export [FILE]
+quarex settings keys [--json] | describe PATH [--json] | schema
+quarex settings reload | path
+```
+
+- **Paths.** A key (`defaultShell`), a part of an object or map after a
+  dot or in brackets and quotes (`folderGroups["local:D:\\work"].color`,
+  `quakeHeights.Main`), a list's item by its index (`profiles[0].command`;
+  one past the end adds an item). Case does not matter, and a misspelled
+  key gets a guess: `no setting "defaultShel"; did you mean defaultShell?`
+- **Values.** A string as it is; anything else as JSON: `true`, `14`,
+  `["bell","done"]`, `{"color":"teal"}` (`on`/`off` are booleans too).
+  Each is checked before anything changes: its type, the values the key
+  allows (themes, shells, cursor styles, positions, colors), numbers'
+  ranges. A refusal names what the key takes. `describe` says what a key
+  does, what it takes and its value now; `schema` gives every key as JSON.
+- **All or nothing.** One `set` with several pairs, `set --json` (an object
+  of keys, as `export` writes), `import` (a whole file, as Settings › About
+  › Import) and `reset --all` change everything they name or nothing.
+  `--dry-run` prints each change as `path: before → after` and changes
+  nothing.
+- **The app's own state** (`quakeSpace`, `quakeSpaces`, `sidebarWidth`,
+  `sidebarHidden`, `foldedHosts`, `loginAsked`, `trayNoticed`,
+  `updateNoticed`, `installId`) is not a choice: `list` leaves it out
+  unless `--state`, `set` changes it only with `--force`, and `import` and
+  `reset --all` keep this machine's.
+- **Where it goes.** With a QuaRex window open, a change goes through the
+  app and takes effect at once, as the same change in the Settings window
+  does. With none, `settings.json` is written in one piece, and the app
+  reads it as it starts. The app also keeps edits made to the file by
+  hand: when it next saves, the keys it did not change keep the file's
+  values (`settings reload` applies such an edit at once).
+- **Another machine.** `-S HOST` reads and changes that host's settings
+  through its open window, so that a key of the machine's own, as
+  `defaultShell`, is checked against that host's shells.
+
+The MCP server has the same as `get_settings`, `describe_setting`,
+`change_settings` and `reset_settings` ([mcp.md](mcp.md)).
 
 ## Driving and testing the app
 

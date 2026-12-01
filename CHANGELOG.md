@@ -3,6 +3,14 @@
 QuaRex's releases. QuaRex began from GoRex 0.18.0, whose changelog is in
 GoRex's repository (si-mods/gorex).
 
+## 0.6.23
+
+* Claude Code's Arabic answers read from the right as a whole. A paragraph that starts with an English word («React بيستخدم useState…», «- Tooling: الـ cargo ممتاز…») now shows from the right on macOS and Linux too, as on Windows, so a list's items no longer jump between the left and the right edge. A term in quotes («قصدك "state management"») no longer keeps its paragraph on the left.
+* Markdown tables with Arabic keep their columns: a row that starts with an Arabic cell no longer shows its cells swapped.
+* Windows: a line of Claude Code's with English at its left and Arabic at its right («موجود، و async و الـ traits») shows and copies in its order, no longer scrambled.
+* Selecting, clicking and the cursor land on the right letter in Arabic words with a shadda («تحسّنوا»).
+* For tests and bug reports: `quarex ui lint` names the rows a terminal drew wrong (glued words, letters over each other or out of order), `quarex ui record -o FILE` saves what a pane's program writes, resizes included, and `quarex ui feed --file FILE` plays it back in a test app.
+
 ## 0.6.22
 
 * English words and numbers inside an Arabic line keep their spaces. Claude Code's mixed answers no longer read «learningcurve», «June2026» or «الـ2024edition», however often the line is drawn again (a resize, a split, a bold heading beside it).

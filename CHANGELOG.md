@@ -3,6 +3,10 @@
 QuaRex's releases. QuaRex began from GoRex 0.18.0, whose changelog is in
 GoRex's repository (si-mods/gorex).
 
+## 0.6.22
+
+* English words and numbers inside an Arabic line keep their spaces. Claude Code's mixed answers no longer read «learningcurve», «June2026» or «الـ2024edition», however often the line is drawn again (a resize, a split, a bold heading beside it).
+
 ## 0.6.21
 
 * Claude Code's Arabic reads right in more of its lines. A line that starts with an emoji and English («🚀 React 19 جه بـ 3 حاجات») now shows from the right like the lines around it; a sign stays with its number («#42», «$5», «40%», not «42#» or «%40»); a number keeps its unit («خلص في 12s», no longer «12» on one side and «s» on the other); and a quote's Arabic, after its bar, keeps an English word whole («.env.local»).

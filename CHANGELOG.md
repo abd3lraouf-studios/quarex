@@ -3,6 +3,12 @@
 QuaRex's releases. QuaRex began from GoRex 0.18.0, whose changelog is in
 GoRex's repository (si-mods/gorex).
 
+## 0.6.20
+
+* Claude Code's Arabic replies read right to left when mixed with English. A line that starts with an English word («React بيستخدم useState عشان يحفظ الحالة.») or a bold one («**ai-security** واقف عند…») now shows from the right like the lines around it, and English words keep their punctuation: `.env`, `init()` and `broll:pick` no longer show as `env.` or `)(init`. No plugin needed; a plugin that adds bidi marks shows `�` in Claude Code, which replaces those marks before writing.
+* Windows: Claude Code started from MSYS2's bash or Git Bash is recognized as Claude Code, not bash, so its Arabic no longer shows reversed letter by letter, and the pane shows the right program.
+* Windows: notification cards show alone, without a rounded box and rim around them.
+
 ## 0.6.19
 
 * A terminal's text size chip opens a menu: the size in points, the zooms from 75% to 300% with yours checked, then Bigger, Smaller and Actual Size with their keys.

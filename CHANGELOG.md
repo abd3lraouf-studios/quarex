@@ -3,6 +3,12 @@
 QuaRex's releases. QuaRex began from GoRex 0.18.0, whose changelog is in
 GoRex's repository (si-mods/gorex).
 
+## 0.6.21
+
+* Claude Code's Arabic reads right in more of its lines. A line that starts with an emoji and English («🚀 React 19 جه بـ 3 حاجات») now shows from the right like the lines around it; a sign stays with its number («#42», «$5», «40%», not «42#» or «%40»); a number keeps its unit («خلص في 12s», no longer «12» on one side and «s» on the other); and a quote's Arabic, after its bar, keeps an English word whole («.env.local»).
+* English words inside an Arabic sentence are set with narrow spaces, as the Arabic is: «Server Actions» and «Next.js 15» no longer read as if spaced twice.
+* `quarex test stop --clean` on Windows waits for the session's host to let go of its files instead of failing with «Access is denied».
+
 ## 0.6.20
 
 * Claude Code's Arabic replies read right to left when mixed with English. A line that starts with an English word («React بيستخدم useState عشان يحفظ الحالة.») or a bold one («**ai-security** واقف عند…») now shows from the right like the lines around it, and English words keep their punctuation: `.env`, `init()` and `broll:pick` no longer show as `env.` or `)(init`. No plugin needed; a plugin that adds bidi marks shows `�` in Claude Code, which replaces those marks before writing.

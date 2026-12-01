@@ -149,7 +149,7 @@ Each is matched in this order, the first kind that matches winning:
   inspect` prints a pane's session, name, tab and space.
 - `pair` and `review` run a second model's review of Claude Code's plan in
   the pane beside it, and gate plan mode on its `SHIP`:
-  review.md.
+  [review.md](review.md).
 - `ls` prints the ends of IDs, as `…65951c`, with each pane's name, space
   and tab; `--short=false` prints whole IDs and `-q` only them.
 

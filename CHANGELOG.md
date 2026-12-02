@@ -3,6 +3,12 @@
 QuaRex's releases. QuaRex began from GoRex 0.18.0, whose changelog is in
 GoRex's repository (si-mods/gorex).
 
+## 0.6.25
+
+* Claude Code fills its pane again. Two panes showing one session took each other's sizes, so Claude Code drew at a narrower pane's width, or in the top half of a taller pane, as if it had a minimum size. A session now takes the size of the pane you are looking at, and coming back to this machine from another takes back the sizes of the sessions you see.
+* `QuaRex --version` and `-v` print the version. Run from a QuaRex pane, they used to start a second, invisible QuaRex beside yours, which fought your panes for every session's size. QuaRex now runs once, also when started from one of its own panes.
+* Buttons, chips, switches and popups move like Liquid Glass: they swell under the pointer, give when pressed and light where you press. Close Space is a slide to confirm.
+
 ## 0.6.24
 
 * The focus is one light, now in your space's color. Moving between panes, whether by the pointer, a click or a key, sends it from one cursor to the other as a glowing bead with a white-hot core and a trail of sparks, the way a split does. It lands with a ripple from the cursor. With a gray cursor (Monokai Pro) the light was gray.

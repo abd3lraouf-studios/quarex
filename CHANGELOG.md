@@ -3,6 +3,17 @@
 QuaRex's releases. QuaRex began from GoRex 0.18.0, whose changelog is in
 GoRex's repository (si-mods/gorex).
 
+## 0.6.24
+
+* The focus is one light, now in your space's color. Moving between panes, whether by the pointer, a click or a key, sends it from one cursor to the other as a glowing bead with a white-hot core and a trail of sparks, the way a split does. It lands with a ripple from the cursor. With a gray cursor (Monokai Pro) the light was gray.
+* Going from one QuaRex window to another, the light leaves through the edge facing the other window and comes into that window through its facing edge, with a flash at each edge. A window that loses the keyboard no longer flashes white as it goes behind.
+* On dark themes the panes you are not on dim enough to tell them from the one you are on.
+* Drag a pane onto the tabs: the tab under it lights in your space's color and fills over half a second, then opens. The + button turns into a New Tab slot that makes the pane a tab of its own, and holding the pane on the ‹ › buttons scrolls to tabs out of sight. Holding a pane still on a tab now opens it.
+* The quake window, unpinned, goes up when you click outside it, even after a click on a panel such as Spotlight or Raycast.
+* The tab bar: switching machines or spaces swaps the tabs at once with a single highlight, the machine chip keeps its width as names change, the active tab's highlight moves with the tab and fades at the scrolling strip's ends, and a tab clicked at the cut end glides fully into view.
+* Claude Code's full-screen conversation reads Arabic from the right, and a list item's bold label sits next to its mark.
+* Windows and Linux: Alt+W closes the pane, beside Alt+D that splits it. Ctrl+Shift+W, which both Close Pane and Close Tab claimed, closes the tab.
+
 ## 0.6.23
 
 * Claude Code's Arabic answers read from the right as a whole. A paragraph that starts with an English word («React بيستخدم useState…», «- Tooling: الـ cargo ممتاز…») now shows from the right on macOS and Linux too, as on Windows, so a list's items no longer jump between the left and the right edge. A term in quotes («قصدك "state management"») no longer keeps its paragraph on the left.

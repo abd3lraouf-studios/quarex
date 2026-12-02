@@ -242,7 +242,7 @@ Installing it is in the [README](../README.md).
 | ⌘T | Ctrl+Shift+T | New tab (asks which machine and terminal) |
 | ⌘D / ⇧⌘D | Alt+D / Alt+Shift+D | Split right / down (asks which machine and terminal) |
 | F12 | F12 | Show or hide the quake terminal, from any app |
-| ⌘W / ⇧⌘W | Ctrl+Shift+W | Close pane / tab |
+| ⌘W / ⇧⌘W | Alt+W / Ctrl+Shift+W | Close pane / tab |
 | ⇧⌘↩ | Ctrl+Shift+Enter | Zoom the pane |
 | ⌥⌘ arrows | Alt+arrows | Focus the pane in that direction |
 | ⌃⌘ arrows | Alt+Shift+arrows | Move the nearest divider |

@@ -15,8 +15,7 @@ modes, and its mistakes.
 `a/b/init.lua`), once.
 
 Rex's action names work too: `client.tab.new` is `tab.new`, `pane.balance`
-`pane.equalize`, `client.mode.enter` `mode.enter`, and so on
-(`rexActions` in `internal/app/rexcompat.go`).
+`pane.equalize`, `client.mode.enter` `mode.enter`, and so on.
 
 ## Keybindings
 
@@ -66,7 +65,7 @@ quarex.bind("resize/right", "pane.resize.right")
 after its next action. `mode.exit` and `mode.exit_all` leave explicitly,
 and Escape leaves the current mode unless the mode binds it. While a
 mode is active, the window shows its name at the bottom, and the keys of
-a sequence typed so far until it runs or gives up (`keyhint.go`). A binding's
+a sequence typed so far until it runs or gives up. A binding's
 mode is written before the key: `resize/left`; a mode's binding comes
 before one of the same key outside it. `quarex.unbind("resize/left")`
 blocks the key in the mode (it does nothing there, though bound outside);
@@ -164,11 +163,11 @@ quarex do dev_layout file=app.log       # anything else is an action by name
 quarex do init.lua --action dev_layout file=app.log
 ```
 
-The script runs in the `quarex` process, not the app. Its API calls go
-to the Rex API gateway (`rexapi.sock`). When no gateway runs, `quarex do`
-serves one of its own until the script ends. A script started in a
-QuaRex pane acts on that pane's session and block; `-s` and `-b` name
-others.
+The script runs in the local `quarex` process. Agent calls use the native
+session server. Session and block calls use the Rex API gateway. On the
+local machine, `quarex do` can serve a temporary gateway when none runs.
+A script started in a local QuaRex pane inherits that pane's session and
+block. Use `-s` and `-b` to name others.
 
 - `rex.args`, `rex.session_id`, `rex.block_id`. `key=value` pairs are typed
   by how they are written (`n=2` is a number). `--args` takes JSON,
@@ -192,14 +191,75 @@ others.
   `rex.stop(code)` work as in Rex. `--for 10m` stops listening after that
   long, and `--fail-fast` stops at the first handler that fails. Ctrl-C
   exits with status 130.
-- `rex.exec.start` returns a handle: `h:wait([s])`, `h:write(data)` (with
-  `stdin = true`), `h:close_stdin()`, `h:kill([signal])`, `h:running()`,
-  `h.pid`. Output callbacks are not supported; the output is in what
-  `h:wait` returns.
-- `io.popen` and `os.execute` are not available, here or in the
-  configuration; `rex.exec` runs commands.
-- `rex.servers()` is empty and `rex.server(label)` fails: a script calls
-  this machine's server only.
+- A wait checks previously unmatched events first. A filter can match
+  `block_id` and `session_id` as well as event fields. For example,
+  `rex.wait("terminal.child_exited", {block_id=id}, 60)` returns the
+  exit event and context, or `nil` and the reason. A full backlog reports
+  an error so a script can reconnect and refresh its view.
+- `rex.json.encode(value, {indent=true})` formats an export for reading.
+
+### Run local processes
+
+```lua
+local h = assert(rex.exec.start({"go", "test", "./..."}, {
+  timeout = 300,
+  stdout = function(chunk) io.write(chunk) end,
+  stderr = function(chunk) io.stderr:write(chunk) end,
+}))
+local r = assert(h:wait())
+return {code=r.code, timed_out=r.timed_out}
+```
+
+`rex.exec(argv, opts)` waits for completion. `rex.exec.start` returns a
+handle with `pid`, `wait([seconds])`, `write(data)`, `close_stdin()`,
+`kill([signal])` and `running()`. Use Lua's colon syntax for methods.
+A deadline on `h:wait` returns `nil, "timeout"` and leaves the command
+running. The `timeout` option on the command itself ends it. Command
+results contain `ok`, `code`, `stdout`, `stderr`, `timed_out` and, on
+Unix when applicable, `signal`.
+
+Use `cwd`, `env` and `clear_env` to set the directory and environment.
+An environment value of `false` removes that variable. Pass a string as
+`stdin`, or set `stdin=true` on a handle to write interactively. Output
+callbacks receive chunks, which may split lines. They run on the Lua thread
+during process waits, event waits, sleeps and the event loop. The result
+also includes captured output. Set either stream to `false` to discard it.
+On Windows, `text=false` preserves CRLF.
+
+When the script's top level, action, event handler or timer returns, QuaRex
+stops the commands it started. Use `detach=true` with `exec.start` for work
+that should continue. Detached output uses temporary storage while the child
+has it open. Discard unwanted streams for long-running jobs. Callbacks end
+with the script. `io.popen` and `os.execute` are unavailable.
+
+### Choose a host and drive an agent
+
+`quarex -S office do work.lua` selects a saved machine as the default
+server. `rex.servers()` lists other saved destinations. `rex.server(label)`
+returns a table bound to one machine. Its `agent`, `call`, `session`,
+`block`, `invoke`, `on` and `wait` use that route. An unavailable host
+returns an error. `rex.exec` still runs on the machine running the script.
+
+```lua
+local office = rex.server("office")
+local started = assert(office.agent.start{provider="codex", name="reviewer"})
+local id = started.agent.id
+local sent = assert(office.agent.send{target=id, text="Summarize the current tests."})
+local turn = sent.turn.id
+assert(office.agent.wait{target=id, turn=turn, state="done", timeout_ms=120000})
+local answer = assert(office.agent.reply{target=id, turn=turn})
+return answer.turn.reply
+```
+
+`rex.agent.<operation>{...}` and `rex.call("agent.<operation>", {...})`
+use the native agent request fields. The target machine enforces the same
+access rules as the CLI. For remote session and block calls, the target
+must expose its gateway to the paired peer and share sessions with it.
+Remote app actions also require remote control. Supply remote session and
+block IDs explicitly, for example
+`office.block.call("", "title", {}, {session_id=sid, block_id=id})`.
+Event contexts include `server`. Local pane IDs never become the defaults
+of a different machine.
 
 `quarex actions` lists every action with its arguments and Rex's names
 of it. `quarex keymap` lists the keys bound and the file and line that

@@ -8,8 +8,8 @@ its name or its alias, or an address, instead of this machine's server. A
 saved host is reached by its routes, as the window reaches it: Tailscale
 (its address) first, then SSH (its SSH host, through `quarex ssh-bridge`
 there); one kept to a route uses that one alone. Local-only commands (`hosts`,
-`remote`, `server`, `update`) and window-only commands (`split`, `close`) do
-not apply remotely. `action` applies remotely when the host turns Remote
+`remote`, `server`, `update`) do not apply remotely. Remote layout changes such as
+`split` and `close` require the host to share sessions with that peer. `action` applies remotely when the host turns Remote
 Control on; `layout` reads a host's layout when it turns Share Layout on.
 
 Every local terminal QuaRex opens gets:
@@ -61,18 +61,24 @@ terminal is on); Settings › General turns them off.
 
 ## Commands
 
+See [managed agents](managed-agents.md) for Claude Code, Codex and OpenCode launches,
+turn IDs, replies and cross-host delegation.
+
+See [shell jobs and ordered events](automation-events.md) for retained panes,
+command exit status, styled capture, replay cursors and remote event filters.
+
 ```sh
 quarex ls [-q] [--short=false] [--json]
 quarex clients [--json]
 quarex [-S HOST] layout [--json]
 quarex new [--dir DIR] [--shell SHELL] [--admin] [--json] [-- COMMAND...]
-quarex split [TARGET] [--down] [--dir DIR] [--shell SHELL] [--admin] [-- COMMAND...]
+quarex split [TARGET] [--down] [--wait] [--keep-open] [--focus=false] [--dir DIR] [--shell SHELL] [--admin] [-- COMMAND...]
 quarex [-S HOST] shells [--json]
 quarex close [TARGET] [--tab]
 quarex rename [TARGET] NAME
 quarex send [TARGET] [--enter] [--json] TEXT...
-quarex capture [TARGET] [--history BYTES] [--raw] [--json]
-quarex wait [TARGET] [--json] (--exit | --idle | --status STATE | --contains TEXT) [--timeout D]
+quarex capture [TARGET] [--history BYTES] [--format text|html|vt] [--start ROW] [--end ROW] [--unwrap=false] [--raw] [--json]
+quarex wait [TARGET | --tab TAB | --space SPACE] [--json] [--exit | --idle | --status STATE | --contains TEXT] [--timeout D | --for D]
 quarex focus [TARGET] PANE|TAB|left|right|up|down|next|prev [--wrap] [--json]
 quarex zoom [TARGET] [PANE] [--on|--off] [--json]
 quarex swap [TARGET] PANE OTHER [--json]
@@ -80,8 +86,8 @@ quarex move [TARGET] [PANE] right|left|above|below ANCHOR [--ratio PCT] [--json]
 quarex block ls | inspect [PANE] | focus [PANE] | rename [PANE] LABEL | close PANE...
 quarex pair [DIR] [--reviewer codex|claude|CMD] [--name NAME] [-- PLANNER...]
 quarex review round|wait|check|skip|diff|status|show|exec ...
-quarex run [--json] [--dir DIR] -- COMMAND...
-quarex events
+quarex run [--json] [--dir DIR] [--wait=false] [--keep-open] -- COMMAND...
+quarex events [--detailed] [--all] [-s SESSION] [--kind KIND] [--after CURSOR] [--snapshot] [--reconnect] [--once]
 quarex hosts [ls] [--json] | hosts rename MACHINE NAME
 quarex skill show|setup|status|remove [--agent NAME] [--project] [--dry-run] [--json]
 quarex remote status [--json] | remote control on|off

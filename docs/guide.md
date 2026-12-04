@@ -5,6 +5,10 @@ Installing it is in the [README](../README.md).
 
 ## What it does
 
+- **Run agents and scripts.** Start Claude Code, Codex or OpenCode in a pane,
+  send work and retrieve the reply to a particular turn. See
+  [managed agents](managed-agents.md), [shell and Lua examples](automation-compatibility.md)
+  and [live events](automation-events.md).
 - **Tabs and split panes.** Every pane is a card over the window's gradient,
   with its program's icon, name and directory in its header, and buttons to
   split right, split down, zoom and close. Drag the gaps between panes to
@@ -206,6 +210,26 @@ Installing it is in the [README](../README.md).
   Sidebar (⌃⌘S) hides and shows it. "Show pane headers" off hides the
   panes' headers while the sidebar shows on the left; they always show
   when it is hidden or on the right, as in Rex.
+- **Activity.** Choose Activity at the top of either sidebar, in
+  Settings ▸ Tabs & Panes ▸ Sidebar shows, or through View ▸ Toggle
+  Activity Sidebar. The command palette offers the same action. With tabs
+  above, it opens a left sidebar. Choose Tabs or Hosts to switch back.
+  Activity groups terminals from open and hidden spaces across connected
+  machines. Use All Machines to narrow the list. A dot on Activity means
+  an agent needs input. Choose Review to see its request. Click a row to
+  go to its pane. Select an Offline machine to open the Machines panel.
+  Click a heading to fold or expand its sessions. A new request reopens
+  the waiting group without moving keyboard focus.
+  Three moving dots mark work in progress. They stay still with reduced
+  motion. The timer starts when QuaRex first observes the work. Hover
+  over the time for the last update and, when known, the run duration.
+  Cards show the space, folder, machine and available Git branch. Agents
+  can report their current step, percentage and reason for waiting.
+  Review opens the terminal so you can decide how to respond.
+  For ordinary commands, QuaRex follows the foreground program and its
+  return to the prompt. Very short commands can fall between updates.
+  Done keeps the latest result per open session for up to a day while
+  QuaRex runs. Dismiss it with × or start new work in that session.
 - **Pane animations.** Panes spring into place when they move, split or
   zoom, and new or closing panes pop in and out. Settings ▸ Appearance ▸
   Animation style chooses Snappy, Natural or Off, which also sets how the

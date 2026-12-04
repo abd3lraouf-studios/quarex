@@ -8,8 +8,8 @@ of the app.
 
 It is the same binary as the app and the command line
 ([cli.md](cli.md)), and talks to the session server as they do. The
-server makes the layout's changes itself, so every tool but the app's
-actions works with or without a window open.
+server makes layout changes itself. Some tools need an open window.
+For Claude Code, Codex and OpenCode, see [managed agent tools](#managed-agent-tools).
 
 ## Set up
 
@@ -87,6 +87,50 @@ An agent started elsewhere names its panes.
 
 `quarex mcp tools` prints the same list from the binary, with every
 argument.
+
+## Managed agent tools
+
+QuaRex launches the provider's installed CLI in a normal pane. Sign in
+on the execution machine and review any workspace or hook prompts there.
+The [managed agent guide](managed-agents.md) covers setup, retention,
+adoption and recovery.
+
+| Tools | What they do |
+| --- | --- |
+| `agent_doctor`, `agent_ls` | Check available provider CLIs and list managed panes on one host. |
+| `agent_start`, `agent_attach`, `agent_focus` | Launch a provider, adopt an already integrated pane, or reveal a managed pane. |
+| `agent_send`, `agent_wait`, `agent_reply` | Submit a prompt, wait for a state and retrieve the complete reply for a specific turn. |
+| `agent_status`, `agent_history`, `agent_watch` | Inspect current state, list retained turns and read a page of ordered changes. |
+| `agent_answer`, `agent_interrupt` | Answer a supported pending question or request cancellation of a turn. Handle provider permission prompts in the pane. |
+| `agent_stop`, `agent_resume`, `agent_forget` | End a managed pane, reopen a confirmed conversation after exit, or remove its QuaRex record. Forgetting an idle adopted pane leaves it open. |
+
+Pass a saved machine name as `host` on an agent call. With
+`quarex -S HOST mcp`, calls must use that host. A returned `handle`
+identifies the route, server and pane. Use it as `target` across calls.
+Each call defaults to 30 seconds. Set `timeout_ms` for longer waits.
+
+For example, send these `tools/call` parameters in order. Replace
+`HANDLE` with the handle from `agent_start` and `TURN` with `turn.id`
+from `agent_send`. Choose a fresh `request_id` for each new prompt.
+Reuse it with identical text when retrying the same retained request.
+
+```json
+{"name":"agent_start","arguments":{"provider":"codex","name":"reviewer"}}
+{"name":"agent_wait","arguments":{"target":"HANDLE","state":"ready","timeout_ms":120000}}
+{"name":"agent_send","arguments":{"target":"HANDLE","text":"Summarize the latest change.","request_id":"review-001"}}
+{"name":"agent_wait","arguments":{"target":"HANDLE","turn":"TURN","state":"done","timeout_ms":300000}}
+{"name":"agent_reply","arguments":{"target":"HANDLE","turn":"TURN"}}
+```
+
+Read `turn.reply` from the result. For a single blocking call,
+pass `wait: true` to `agent_send`. A timed-out wait leaves the work
+running. Inspect `agent_status` before retrying an uncertain delivery.
+
+To follow progress, call `agent_watch` repeatedly with the previous
+`page.cursor` as `after`. Use `after: "start"` for retained history.
+If `page.gap` is true, refresh status and history. See
+[ordered events](automation-events.md) for replay limits and
+[shell and Lua examples](automation-compatibility.md) for scripting.
 
 ## How an agent works with it
 

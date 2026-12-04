@@ -3,6 +3,15 @@
 QuaRex's releases. QuaRex began from GoRex 0.18.0, whose changelog is in
 GoRex's repository (si-mods/gorex).
 
+## 0.6.26
+
+* Start Claude Code, Codex or OpenCode in a QuaRex pane on this machine or a saved machine. With `quarex agent` you can send work, queue a follow-up, wait for a particular reply, interrupt a turn or resume the conversation. Agents can use the same commands to delegate work to one another. You need the provider's signed-in CLI. QuaRex supplies the integration.
+* Follow work across machines in the Activity sidebar. See which panes need your attention and open one to take over. Trust and permission decisions stay with you.
+* Scripts can launch a command, keep the pane after it exits, collect its exit status, type into it and read its screen and scrollback as text, HTML or terminal output. Follow ordered events live or continue from a saved cursor. Agent commands are also available in Lua, MCP and the QuaRex API.
+* Move a pane or a whole window into Quake and bring panes back out with the return button. The machine panel fades as a unit, and folder outlines animate when a space shows several folders.
+* Notifications show a countdown ring and respond as you press them. The first-launch animation carries the QuaRex mark into the welcome screen.
+* On Linux, driving a pane from the CLI now uses the terminal's paste shortcut.
+
 ## 0.6.25
 
 * Claude Code fills its pane again. Two panes showing one session took each other's sizes, so Claude Code drew at a narrower pane's width, or in the top half of a taller pane, as if it had a minimum size. A session now takes the size of the pane you are looking at, and coming back to this machine from another takes back the sizes of the sessions you see.

@@ -3,6 +3,18 @@
 QuaRex's releases. QuaRex began from GoRex 0.18.0, whose changelog is in
 GoRex's repository (si-mods/gorex).
 
+## 0.6.28
+
+* Twelve programming fonts come with QuaRex: Cascadia Code, Commit Mono, Fira Code, Geist Mono, Hack, IBM Plex Mono, Maple Mono, Monaspace Neon, OpenMono, Paper Mono, Source Code Pro and Victor Mono, each under its own open license. Pick one without installing anything.
+* Settings has a Font page. Each font is a card drawn in that font on your terminal's colors. Point at a card to preview it beside the list in a terminal with code, bold and italic, box drawing and Arabic, its letters and its ligatures. Type your own sample text to see it in every font, and click a card to switch every pane at once.
+* The pane you point at takes the light as a ripple on water, bending its own text as the waves cross it. A pane a split opens ripples out of the new divider. Running the pointer along a divider no longer restarts the ripple again and again, which made moving between panes stutter.
+* The cursor glides to where it moves and glows as it lands, and typed letters settle into place.
+* A pane alone in its folder has one bar: the folder's label sits in the pane's own header instead of a second strip above it. Folder bars wear their folder's color.
+* Menus grow out of where they open. The terminal's menu is shorter: what you use every day stays at the top, the rest is under Pane and Terminal.
+* Lists fade under the bars above and below them instead of being cut off, pane glass is clearer, and the buttons of a row share one piece of glass.
+* When another window or the quarex command changes a tab at the same moment as you, QuaRex says so plainly and shows the tab's latest layout.
+* On Windows, closing PowerShell no longer shows an "Unknown Hard Error" message.
+
 ## 0.6.27
 
 * QuaRex no longer slows down or grows to gigabytes of memory when left running. With two folders' outlines on a large window, the outlines filled the graphics card's mask space, so every frame was drawn on the processor, and each of those drawings kept a full-window image: one window reached 9 GB after an hour and a half. Outlines now draw on the graphics card, and drawing that still falls back to the processor keeps only the area it covers.

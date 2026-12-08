@@ -252,7 +252,12 @@ Installing it is in the [README](../README.md).
 - **Command palette** (⇧⌘P, Ctrl+Shift+P, or the ⌘ button): every command, and every pane
   to jump to, fuzzy-matched.
 - Light and dark appearances (View ▸ Appearance), text size (⌘+ ⌘− ⌘0),
-  JetBrains Mono embedded, and the Nerd Fonts' icons (Symbols Nerd Font
+  JetBrains Mono embedded, and twelve more programming fonts to pick on
+  Settings ▸ Font, installed or not (a card each, drawn in its font, and
+  a preview of the one pointed at, in a terminal): Cascadia Code, Commit
+  Mono, Fira Code, Geist Mono, Hack, IBM Plex Mono, Maple Mono, Monaspace
+  Neon, OpenMono, Paper Mono, Source Code Pro and Victor Mono (each under
+  its own open license, in `internal/app/fonts/bundled`), and the Nerd Fonts' icons (Symbols Nerd Font
   Mono) after it, as Ghostty has them: the icons of prompts such as
   oh-my-posh, Starship or Powerlevel10k, and of `ls` and editors, draw
   in any font, with no Nerd Font installed.

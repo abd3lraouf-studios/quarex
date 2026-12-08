@@ -264,6 +264,7 @@ Installing it is in the [README](../README.md).
 | macOS | Windows, Linux | |
 |---|---|---|
 | ⌘T | Ctrl+Shift+T | New tab (asks which machine and terminal) |
+| ⇧⌘T | Alt+Shift+T | Reopen the last closed tab. Press again for earlier tabs. |
 | ⌘D / ⇧⌘D | Alt+D / Alt+Shift+D | Split right / down (asks which machine and terminal) |
 | F12 | F12 | Show or hide the quake terminal, from any app |
 | ⌘W / ⇧⌘W | Alt+W / Ctrl+Shift+W | Close pane / tab |
@@ -285,6 +286,11 @@ Installing it is in the [README](../README.md).
 | ⌘K | Ctrl+Shift+K | Clear |
 | ⌘+ ⌘− ⌘0 | Ctrl+= Ctrl+- Ctrl+0 | Text size |
 | ⌥⌘Q | | Quit and end all sessions |
+
+**Reopen Closed Tab** is also in the Shell menu and each tab's menu.
+QuaRex remembers up to 25 closed tabs until you quit. It restores the
+pane layout, notes and browser addresses. Terminal panes start fresh
+shells because closing a tab ends its running programs.
 
 Elsewhere than on macOS, Control and a letter are the terminal's (Ctrl+C,
 Ctrl+D, Ctrl+W…), so QuaRex's shortcuts take Shift too, as copying and
@@ -356,15 +362,13 @@ downloading off, a found version shows an **Update** chip instead, whose
 install that needs an administrator's approval (QuaRex installed for all
 users, in Program Files) also waits for Install… rather than ask unprompted.
 
-Remote turns the server's remote access on and off, and manages it:
-whether allowed clients share the sessions open here, pairing a new device (Start pairing opens a five-minute window; each
-request shows its name and fingerprint, to Approve or Reject), the list
-of allowed clients (revoke one, or add one by name and public key), this
-machine's own key and its fingerprint, and, while listening, the address,
-hidden until you show it, with Copy and Regenerate (which asks first). The
-page asks the server every two seconds while it shows. Its Your machines
-group is the other side: the machines this one connects to (see
-[Remote hosts](#remote-hosts)).
+In Settings › Machines, **Your machines** lists the computers you can
+open terminals on from here. Choose **Add Machine…** to [connect to
+another computer](#remote-hosts). **Let others connect** controls access
+in the other direction. Here you can pair devices, revoke access and
+choose which terminals and layouts they can use. **Advanced** shows this
+computer's key and fingerprint. While listening, it also lets you copy
+or regenerate the private QuaRex address.
 
 Precedence: what you set in Settings, over Ghostty's config, over QuaRex's
 defaults. "Reload Ghostty Config" reads the config again but never
@@ -440,7 +444,7 @@ TCP port 7464. Click Connect on a host to open or reattach to a session.
 The server only listens on its Tailscale interface and checks each
 connection's device identity with the local Tailscale client.
 
-Turn **Tailscale discovery and connections** on in Settings → Remote, or
+Turn **Tailscale discovery and connections** on in Settings › Machines, or
 use `quarex remote tailscale on`. The mode is off by default and waits
 when Tailscale is unavailable. `quarex remote status --json` reports the
 local mode and the hosts it has discovered. The existing **Share open
@@ -463,8 +467,8 @@ and the old address stops working.
 
 Pairing adds a client without copying its key by hand:
 
-1. On the server, turn remote access on and Start pairing: a window
-   opens for five minutes.
+1. On the server, turn on **Remote access** in Settings › Machines and
+   choose **Pair New Device…**. Pairing stays open for five minutes.
 2. On the client, ask to pair with the server's address and a name
    (`remotectl pair ADDRESS alice-laptop`). It prints a fingerprint, as
    `01234567-cdef`.
@@ -481,25 +485,23 @@ access on tells the network it is there (Bonjour, `_quarex-pair._tcp`:
 its computer's name and system, never its address), and Settings › Machines
 lists it under Nearby, while the page shows, with Connect.
 
-Connect asks that computer to let this one connect. Its window asks
-there, *name wants to connect*, with six digits, and this one's sheet
-shows six digits too: when they match, Allow there adds this computer
-to its allowed devices and sends its address back, sealed; this one is
-added under Your machines and opens in a tab as it connects. Deny, or
-no answer in two minutes, adds nothing. The digits come from a key
+**Connect** sends a request to the other computer. Both screens show six
+digits. If they match, choose **Allow** on the other computer. It adds
+this computer to its allowed devices and sends its address back, sealed.
+The other computer then appears under **Your machines** here. By default
+a terminal opens on connection. Denying the request or leaving it
+unanswered for two minutes adds nothing. The digits come from a key
 exchange whose asking side commits to its half first, so a device in
 the middle cannot make both screens show the same digits. A saved
 machine that refuses this one (a revoke, a new address there) shows
 Pair Again while it is nearby, which asks the same way.
 
-Nearby lists, after them, the computers that answer SSH (Bonjour,
-`_ssh._tcp`: a Mac with Remote Login on, a Linux with Avahi), with
-Connect over SSH: it checks the computer as Add Machine… does for an SSH
-host, and adds it, opening a tab as it connects. Where QuaRex is not
-installed there, Install QuaRex There opens a terminal that runs its
-installer over SSH (the release's `install.sh`, which checks the
-archive's signature); Try Again adds it once it says Done. A key or a
-password to set up opens an SSH terminal the same way.
+Nearby also lists computers that advertise SSH over Bonjour
+(`_ssh._tcp`). When QuaRex can match both services to one computer, its
+row offers both **Connect** and **Use SSH**. Choose **Use SSH** to review
+the destination and change the login name before connecting. If QuaRex
+is missing there, **Install QuaRex There** opens a terminal that runs the
+installer over SSH. Once installation finishes, choose **Try Again**.
 
 A QuaRex of before requests to connect asks for its pairing code
 instead. While its pairing window is open the server shows a pairing
@@ -532,24 +534,27 @@ What to know before turning it on:
   other, with what Share open terminals gives it, never this machine's
   own rights; it speaks as the key it has here over Tailscale, so the
   sessions it opened are its own by either route.
-- Share open terminals (Settings › Machines, off by default, kept in
-  `remote.json`) decides what else a client sees. Off, each client lists,
-  attaches to, resizes and kills only the sessions it created; the others
-  (this machine's window's, other clients') are refused. On, every allowed
-  client sees and uses every session. Turning it off detaches clients
-  from the sessions they did not create. The server remembers which key
-  created a session, in memory, and keeps it across an in-place upgrade;
-  a session survives a revoke and approval of the same key as its own.
-  Local connections always see every session. A session a client opens
-  here gets a tab in this window too, last among this machine's tabs and
-  without taking the focus, rather than running unseen.
-- Over the connection itself, a remote client may list, create, kill,
-  resize and attach to sessions only, and read what the machine is and
-  which shells it has (`host.info`: its shells, Windows Terminal profiles
-  and SSH host aliases, never an address, a user or a key, as the hello
-  says already). It may not shut the server down,
-  read or set the window layout, or see or change remote access
-  (`remote.*`, pairing included): those are for the local socket only.
+- By default a remote client can use only the sessions it creates.
+  **Share open terminals** lets all allowed clients, including SSH
+  clients, use every session and make supported changes to tabs and
+  splits. To give just one paired device that access, leave global
+  sharing off and turn on **All sessions** for that device.
+- **Share layout** lets clients follow the window's tabs and splits.
+  The layout shows only sessions the client may use. You can grant
+  **Layout** to individual devices independently of **All sessions**.
+- Each device shows its effective access. A global grant applies to
+  every device and makes the corresponding switch read-only. Turn off
+  that global grant to edit individual access. A device with an
+  individual grant keeps it when global sharing is turned off.
+- The server remembers the key that created each session across an
+  in-place upgrade. Revoking and approving the same key restores access
+  to its surviving sessions. Local connections see every session.
+  When a client opens a session here, a new tab appears in this window
+  without taking focus.
+- **Remote control** in Settings › Server separately governs remote app
+  actions. A remote connection can read machine and shell information
+  through `host.info`. Shutting down the server or changing its remote
+  access settings through the API requires the local socket.
 - Every connection is limited: a line of requests of at most 1 MiB, a
   terminal of 1 to 1000 columns and rows, and 8 kills at once.
 
@@ -584,16 +589,33 @@ coordinator; a machine in a network never needs it.
 
 ### Remote hosts
 
-Remote clients pair by name and keep their key and created/last-seen
-times; a client's hello names its principal, `quarex clients` lists the
-live attachments with their principal and age, and `quarex ls` shows the
-principal that owns each session. Settings › Machines
-Hosts can share this window's layout read-only, and each allowed client
-can be given all sessions, and the layout with them, or only the
-sessions it opened; the shared layout is filtered to sessions that client
-may use; panes it may not use are shown as unavailable placeholders, and
-panes of other hosts are left out; `quarex -S HOST layout`
-reads it and `events` follows changes.
+On the computer where you want the tabs to appear, open **Settings ›
+Machines › Add Machine…**. Choose one way to connect.
+
+- **Nearby** finds computers on the same network. Turn on **Remote access**
+  in QuaRex on the other computer, choose **Connect** here and compare the
+  six digits on both screens. Choose **Allow** there only if they match.
+  Older hosts may ask you to enter a pairing code instead.
+- **SSH** uses your SSH keys. Type an alias or `user@host[:port]`, or
+  select a suggestion to fill in the field. Suggestions include SSH
+  configuration aliases and plain host names from `known_hosts`.
+  Review the destination and choose **Connect**. QuaRex must be installed
+  on the host. See [Routes](#routes-tailscale-or-ssh) for setup and recovery.
+- **Address** works when you have the other computer's private QuaRex
+  address. On that computer, turn on **Remote access**, copy the address
+  from **Settings › Machines › Advanced** and choose **Pair New Device…**
+  if this computer needs approval. Paste the address here. Leave the
+  display name blank to use the remote computer's name. Check the name
+  this computer will appear under and choose **Connect**. If prompted,
+  approve the request on the other computer only if the fingerprints match.
+
+Clear **Open a terminal when connected** to save the connection for later.
+You can choose **Open Terminal** on a connected computer in **Your machines**.
+
+`quarex clients` lists live attachments with their identity and age.
+`quarex ls` shows who owns each session. When a host shares its layout,
+`quarex -S HOST layout` reads it and `events` follows changes. Panes the
+client cannot use appear as unavailable. Panes of other hosts are omitted.
 
 A session attached by several clients takes the size of the one the
 user's focus is on, if that machine had input in the last minute; see
@@ -618,9 +640,8 @@ Profiles chooses this machine's. Settings › Integrations, with machines
 connected, picks the machine whose coding agents it sets up: another's
 are set up by its server, as its user would there. Settings › Quake ›
 Terminals open on puts the quake terminal's new terminals on a machine
-(this one while that machine is not connected). Add Machine… lists, after
-the aliases of `~/.ssh/config`, the hosts `~/.ssh/known_hosts` names in
-clear. A folder group of another machine's panes shows its branch, as
+(this one while that machine is not connected). A folder group of
+another machine's panes shows its branch, as
 that machine reads it, and Restart Pane starts the shell the pane ran,
 where it ran.
 
@@ -637,25 +658,10 @@ For a Linux service shared by several paired clients, see
 docs/shared-server.md. Per-user isolation and
 PAM login are a separate proposal: docs/login-server-rfc.md.
 
-Settings › Machines › Your machines connects this machine to other machines' session
-servers, whose sessions then open in tabs of the window beside its own.
-Add Machine… asks for the host's address (the one its Settings ›
-Remote shows; the field hides it), a name for it, and the name this
-machine pairs as (the computer's name, at first):
-
-1. On the host, turn remote access on and Start pairing.
-2. On this machine, Add Machine… with its address. A host that allows
-   this machine already is saved at once; otherwise QuaRex asks to pair
-   and shows this machine's fingerprint.
-3. On the host, approve the request that shows the same fingerprint. The
-   sheet tries again every three seconds and saves the host once it is
-   let in.
-
-The hosts are kept in `hosts.json` beside the settings, readable by the
-user only, and not in `settings.json`: their addresses are secrets, which
-QuaRex never logs nor shows. Each host's row shows its state (Connecting,
-Connected, Reconnecting (attempt N), or why it is not connected) with
-Retry, which tries at once, and Remove. Removing a host closes its tabs
+QuaRex keeps saved hosts in `hosts.json` beside the settings, readable
+only by the user. Treat the addresses in this file as secrets. Each
+host's row shows its connection state and any problem. **Retry** tries
+again immediately. Removing a host closes its tabs
 and its panes in tabs of several machines, and leaves its sessions
 running on the remote server.
 
@@ -699,9 +705,8 @@ as on a computer whose Tailscale is stopped. SSH… on a host's row in
 Settings › Machines gives it an SSH host, an alias of `~/.ssh/config` or
 `user@host[:port]`, and Connect with: Automatic, Tailscale alone, or SSH
 alone, which never falls back. Check tries it once and says what it
-found. Add Machine… lists the hosts of the SSH configuration under
-Over SSH: adding one needs no pairing, and one whose server is a saved
-host's becomes that host's route.
+found. SSH needs no QuaRex pairing. If the server matches a saved host
+without an SSH route, QuaRex adds the route to that host.
 
 - SSH runs your own `ssh` (Windows' OpenSSH on Windows), in batch mode,
   with your keys, agent and configuration, and nothing forwarded. It never

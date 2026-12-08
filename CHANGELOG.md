@@ -3,6 +3,16 @@
 QuaRex's releases. QuaRex began from GoRex 0.18.0, whose changelog is in
 GoRex's repository (si-mods/gorex).
 
+## 0.6.27
+
+* QuaRex no longer slows down or grows to gigabytes of memory when left running. With two folders' outlines on a large window, the outlines filled the graphics card's mask space, so every frame was drawn on the processor, and each of those drawings kept a full-window image: one window reached 9 GB after an hour and a half. Outlines now draw on the graphics card, and drawing that still falls back to the processor keeps only the area it covers.
+* Streaming output, such as an agent rewriting its status lines in Arabic and English, costs about a third of the processor time it did. Output repaints only its pane instead of rebuilding the whole window, and a frame of changed rows allocates a tenth of the memory.
+* On Windows, a console a session used ends with it, even when its host is stopped abruptly. It used to stay running with nothing attached.
+* QuaRex's log records frame times, slow frames and graphics memory each minute, beside memory and CPU, to make a slowdown traceable.
+* Reopen the last closed tab with Shift-Command-T (Alt+Shift+T on Windows and Linux). Press it again for earlier tabs.
+* All spaces show together in a popover.
+* Add Machine is organized around nearby machines, SSH and private addresses, and checks a machine's SSH identity before saving it.
+
 ## 0.6.26
 
 * Start Claude Code, Codex or OpenCode in a QuaRex pane on this machine or a saved machine. With `quarex agent` you can send work, queue a follow-up, wait for a particular reply, interrupt a turn or resume the conversation. Agents can use the same commands to delegate work to one another. You need the provider's signed-in CLI. QuaRex supplies the integration.

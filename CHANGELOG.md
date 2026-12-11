@@ -3,6 +3,13 @@
 QuaRex's releases. QuaRex began from GoRex 0.18.0, whose changelog is in
 GoRex's repository (si-mods/gorex).
 
+## 0.6.29
+
+* A link or a file you Ctrl-click in the quake terminal opens in front of it. With the quake terminal set to go up as you switch apps, the window it opened stayed behind it while it went up; now that window comes forward first, and the quake terminal goes up behind it.
+* The first time the quake terminal goes up on its own, it shows a tip under its pin the next time it drops: pin it, and it stays down when you switch apps. It shows once.
+* A link Claude Code breaks over two lines is one link: Ctrl-click either line to open the whole URL, and the underline follows it on both lines, without the indent between them. URLs and paths other programs break the same way join too.
+* Relative paths an agent prints, such as factory/montage/walk.glb, open even when they are not in the pane's folder: QuaRex looks for them under the folders the pane named in its recent output.
+
 ## 0.6.28
 
 * Twelve programming fonts come with QuaRex: Cascadia Code, Commit Mono, Fira Code, Geist Mono, Hack, IBM Plex Mono, Maple Mono, Monaspace Neon, OpenMono, Paper Mono, Source Code Pro and Victor Mono, each under its own open license. Pick one without installing anything.

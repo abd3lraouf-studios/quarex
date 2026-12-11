@@ -348,6 +348,7 @@ quarex ui paste 'مرحبا بالعالم' --dir /tmp/qxt  # the clipboard, the
 quarex ui type ' ok' --dir /tmp/qxt            # typed text
 quarex ui key Enter --dir /tmp/qxt             # keys as accelerators: Left, Shift+Tab, CmdOrCtrl+V
 quarex ui render --dir /tmp/qxt                # JSON: each row, where each column shows, the cursor and the selection
+quarex ui links --dir /tmp/qxt                 # JSON: each link Ctrl/Command-click opens, and its cells row by row
 quarex test stop --dir /tmp/qxt --clean
 ```
 

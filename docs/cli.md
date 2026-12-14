@@ -172,14 +172,28 @@ Each is matched in this order, the first kind that matches winning:
   administrator: on Windows its session host starts elevated once the
   user allows it in Windows' prompt; on macOS and Linux the shell runs as
   root through `sudo -H` (else `doas`), which asks for the password in the
-  pane, and without the shell's marks, whose environment sudo clears. A
-  restart of the pane starts it as the administrator again; a pane the
+  pane, with the shell's marks: zsh's `ZDOTDIR` goes past sudo, which
+  clears the environment, through `env`, and root's zsh and bash read
+  root's own startup files. Its folder is the one its shell reports at
+  each prompt (OSC 7, which the marks and QuaRex's PowerShell prompt
+  send), as the user's server may not read an elevated or root process's:
+  `ls`, a split and Run Pane as Standard User start there; `cmd.exe`
+  reports none. A restart of the pane starts it as the administrator again; a pane the
   server starts again after a crash comes back as the user. A remote
   client may not open one on Windows, whose prompt shows on that machine's
   own screen. Only what is typed in its window reaches it: `send`, the
   MCP tools, the Rex API and the `ui` input commands are refused there, so
   that no script or agent runs a command as root. Its tab and header show
   a shield.
+- A pane already open becomes the administrator's without a new tab: Run
+  Pane as Administrator (the pane's menu, the Shell menu, the palette, or
+  `quarex action run pane.admin`) starts its shell again as the
+  administrator in the same pane, folder and tab, asking as `--admin`
+  does, with what the pane showed kept above the new prompt, dimmed (on
+  a pane of this machine's server). Run Pane as Standard User
+  (`pane.unadmin`, or the pane's menu item chosen again) brings it back to
+  the user. A program running in the pane ends: no running program
+  changes whom it runs as.
 - The app's actions `tab.new`, `pane.split.right` and `pane.split.down`
   (`quarex action run`, Lua's `quarex.invoke`, a keymap binding's `args`)
   take `host` (a saved host's name or id, or `local`), `profile` (what a

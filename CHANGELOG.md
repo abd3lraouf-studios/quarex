@@ -3,6 +3,12 @@
 QuaRex's releases. QuaRex began from GoRex 0.18.0, whose changelog is in
 GoRex's repository (si-mods/gorex).
 
+## 0.6.30
+
+* Turn a tab you already have into an administrator's terminal, without opening a new one: Run Pane as Administrator, in the pane's menu (Pane), the Shell menu and the command palette, starts its shell again as the administrator in the same pane, tab and folder, with what it showed kept above the new prompt. Windows asks in its own prompt; macOS and Linux ask for your password in the pane. Choose it again, or Run Pane as Standard User, to bring the pane back to you. A program running in the pane ends, as no running program can change whom it runs as.
+* A pane running as the administrator knows its folder: a split, a new tab beside it and Run Pane as Standard User start where it is, and `quarex ls` shows it. Its shell tells QuaRex at each prompt, as zsh, bash and PowerShell now do; a Command Prompt (cmd.exe) as administrator still has none.
+* On macOS and Linux, a shell as root has QuaRex's shell integration too: Copy Command, Copy Output and Previous and Next Prompt work there as in your own shells.
+
 ## 0.6.29
 
 * A link or a file you Ctrl-click in the quake terminal opens in front of it. With the quake terminal set to go up as you switch apps, the window it opened stayed behind it while it went up; now that window comes forward first, and the quake terminal goes up behind it.

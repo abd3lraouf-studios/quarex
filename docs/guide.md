@@ -164,6 +164,12 @@ Installing it is in the [README](../README.md).
   click closes it, Alt+Left goes back to the one before, and Close Pane closes
   the one in sight, then the pane. The list's edge drags its width; in a
   narrow pane it shrinks to the files' tiles, then to a menu in the header.
+  Drag a file to another place of the list or to another pane's, or give it a
+  split of its own (Move to New Split in its menu); Alt+Page Down and Page Up
+  go along the list, Open File… at its end adds more, and a dot marks a file
+  that changed while another showed. The pane is in the folder of the terminal
+  it was opened from, inside the same outline, and goes with its `cd`; a
+  terminal of another folder opens its files in a pane of its own.
   The pane keeps its files as QuaRex opens again, and follows each as a
   program writes it again. Nothing it shows reaches the network: a Markdown
   file's images on the web show as their descriptions.
@@ -174,7 +180,14 @@ Installing it is in the [README](../README.md).
     Space plays its animation.
   - *Pictures:* PNG, JPEG, GIF, WebP, AVIF, SVG, BMP, ICO, TIFF and TGA,
     and on macOS HEIC and JPEG XL. Scroll to zoom, drag to move, double
-    click for its actual size.
+    click for its actual size. The other pictures of its folder are in a
+    strip at the bottom, the one shown marked: Left and Right, or the arrows
+    at its sides, go from one to the next, around the ends, Home and End to
+    the first and the last, and a click on a miniature to that one. The strip
+    follows the folder as pictures come and go. `G` shows them all as a grid,
+    Space plays them as a slideshow, `R` turns the picture (Shift+R the other
+    way) and `H` mirrors it, the file staying as it is, and Ctrl+C copies it
+    as it shows.
   - *PDFs:* scroll through the pages, select and copy their text, find in
     them (Ctrl+F), type a page's number to go to it, and follow their links:
     one to the web opens in the browser. One with a password asks for it.

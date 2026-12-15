@@ -3,6 +3,14 @@
 QuaRex's releases. QuaRex began from GoRex 0.18.0, whose changelog is in
 GoRex's repository (si-mods/gorex).
 
+## 0.6.32
+
+* Open a picture and the others of its folder come with it, in a strip along the bottom with the one shown marked. Left and Right, or the arrows at the picture's sides, go from one to the next. `G` shows them all as a grid.
+* Pictures turn (`R`), mirror (`H`), copy to the clipboard (Ctrl+C) and play as a slideshow (Space). None of it changes the file.
+* A file opened from a terminal sits inside the same folder outline as that terminal, goes with it when you `cd`, and is back there when QuaRex opens again. A terminal in another folder opens its files in a pane of its own.
+* The list of open files works as the tab sidebar does: press a file to show it, drag it to another place or to another file pane. A dot marks a file that changed while another showed. Open File… at the end of the list adds more, Move to New Split gives a file its own pane, and Alt+Page Down and Alt+Page Up go along the list.
+* The keyboard works in a file as soon as it opens. Its keys did nothing until you clicked in it.
+
 ## 0.6.31
 
 * Ctrl-click (Command-click on macOS) a 3D model, a picture, a PDF or a Markdown file and it opens inside QuaRex, in a pane to the right of the terminal. 3D models turn, zoom and play their animations; glTF, OBJ, STL, PLY, FBX, USD and more open.

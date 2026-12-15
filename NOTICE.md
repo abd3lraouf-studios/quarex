@@ -23,6 +23,16 @@ the MIT License (LICENSE). Desktop packages use the mixed-license identifier
   selected Font Awesome Pro glyphs under their own terms (see
   `internal/app/icons/assets/icons/SOURCES.md` and
   `mobile/assets/pane-icons/SOURCES.md`).
+- **pdf.js** (Apache-2.0, Mozilla), which draws the file pane's PDFs, with its
+  decoders (PDFium's JBIG2, BSD-3-Clause and Apache-2.0; QCMS, MIT; OpenJPEG,
+  BSD-2-Clause), Adobe's CMaps and PDFium's Foxit fonts (BSD-3-Clause) and a
+  CC0 color profile. Their licenses are beside them in
+  `internal/app/preview/assets/pdf`.
+- **three.js** (MIT) and what its loaders use, which draw the file preview's
+  3D models and TIFF and TGA pictures: fflate, UTIF, ktx-parse, zstddec and
+  meshoptimizer's decoder (MIT; zstddec's zstd BSD-3-Clause), Draco, Basis
+  Universal and Chevrotain (Apache License 2.0). Their licenses are in
+  `internal/app/preview/assets/LICENSES.txt`.
 - **yamux** (github.com/hashicorp/yamux), by HashiCorp, Mozilla Public
   License 2.0: the streams a machine's SSH route carries
   (`internal/sshlink`). Its source is the module's, unmodified.

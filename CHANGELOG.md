@@ -3,6 +3,14 @@
 QuaRex's releases. QuaRex began from GoRex 0.18.0, whose changelog is in
 GoRex's repository (si-mods/gorex).
 
+## 0.6.31
+
+* Ctrl-click (Command-click on macOS) a 3D model, a picture, a PDF or a Markdown file and it opens inside QuaRex, in a pane to the right of the terminal. 3D models turn, zoom and play their animations; glTF, OBJ, STL, PLY, FBX, USD and more open.
+* The pane keeps the files you open in a list down its side that looks and works like the tab sidebar: click to switch, close with the cross or a middle click, drag its edge to resize it. Your files are there when QuaRex opens again, and each one updates as a program writes it.
+* PDFs have selectable text, find (Ctrl+F), page numbers, links and passwords.
+* A file flies from its link to its place in the pane, so you see where it went. It follows your animation style, and stays still with Reduce Motion or Animation off.
+* Small windows work properly. The tabs used to vanish from the title bar of a narrow window with several open: the active tab now keeps its name and stays in view while the others shrink to their icons. Pane headers show the buttons that fit instead of squeezing out the title.
+
 ## 0.6.30
 
 * Turn a tab you already have into an administrator's terminal, without opening a new one: Run Pane as Administrator, in the pane's menu (Pane), the Shell menu and the command palette, starts its shell again as the administrator in the same pane, tab and folder, with what it showed kept above the new prompt. Windows asks in its own prompt; macOS and Linux ask for your password in the pane. Choose it again, or Run Pane as Standard User, to bring the pane back to you. A program running in the pane ends, as no running program can change whom it runs as.

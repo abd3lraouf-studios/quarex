@@ -330,7 +330,7 @@ quarex settings reload | path
   `--dry-run` prints each change as `path: before → after` and changes
   nothing.
 - **The app's own state** (`quakeSpace`, `quakeSpaces`, `sidebarWidth`,
-  `sidebarHidden`, `foldedHosts`, `loginAsked`, `trayNoticed`,
+  `fileRailWidth`, `sidebarHidden`, `foldedHosts`, `loginAsked`, `trayNoticed`,
   `updateNoticed`, `installId`) is not a choice: `list` leaves it out
   unless `--state`, `set` changes it only with `--force`, and `import` and
   `reset --all` keep this machine's.

@@ -49,7 +49,8 @@ Installing it is in the [README](../README.md).
   panes moves nothing. Settings › Appearance › Focus a Pane switches to
   Click.
 - **The terminal's menu, as iTerm2's.** A right click in a terminal shows
-  a menu with an icon on each item. On a link: Open Link or Open File,
+  a menu with an icon on each item. On a link: Open Link or Open File
+  (and Open in Default App for a file QuaRex previews),
   Show in File Explorer (Reveal in Finder), Copy Link. On a selection:
   Open Selection (a URL or a file), Search Google for "…" (the engine is a
   setting: Google, DuckDuckGo, Bing, Kagi, Startpage or a URL of your own),
@@ -155,6 +156,36 @@ Installing it is in the [README](../README.md).
   scrollback, with the match count and next/previous; Escape closes it.
   Command-click (Control-click elsewhere) opens URLs through the system,
   and file paths relative to the pane's program.
+- **File preview.** Command-click (Control-click elsewhere) the path of a
+  3D model, a picture, a PDF or a Markdown file and it opens in a pane on the
+  right, in QuaRex itself; one in a pane of another machine is fetched first.
+  The next file opens in the same pane, which lists its open files down its
+  side as the sidebar lists the tabs: a click shows one, its cross or a middle
+  click closes it, Alt+Left goes back to the one before, and Close Pane closes
+  the one in sight, then the pane. The list's edge drags its width; in a
+  narrow pane it shrinks to the files' tiles, then to a menu in the header.
+  The pane keeps its files as QuaRex opens again, and follows each as a
+  program writes it again. Nothing it shows reaches the network: a Markdown
+  file's images on the web show as their descriptions.
+  - *3D models:* glTF (`.glb`, `.gltf`, Draco, meshopt and KTX2 too), OBJ
+    with its MTL, STL, PLY, FBX, Collada, 3MF, USD and USDZ, 3DS, VRML and
+    PCD. Drag to turn, scroll to zoom, right-drag to move; `T` turns it
+    slowly, `W` shows its edges, `G` the grid, `0` frames it again and
+    Space plays its animation.
+  - *Pictures:* PNG, JPEG, GIF, WebP, AVIF, SVG, BMP, ICO, TIFF and TGA,
+    and on macOS HEIC and JPEG XL. Scroll to zoom, drag to move, double
+    click for its actual size.
+  - *PDFs:* scroll through the pages, select and copy their text, find in
+    them (Ctrl+F), type a page's number to go to it, and follow their links:
+    one to the web opens in the browser. One with a password asks for it.
+  - *Markdown:* tables, task lists, code and local images. A link to
+    another file that previews opens it in the list too;
+    any other file is shown in its folder. The text size commands change
+    its size. A very long file shows its beginning.
+
+  Its buttons copy the path, show the file in its folder, and open it in
+  its default app, which the terminal's menu does too (Open in Default
+  App).
 - **Spaces.** Like a Rex session, a space is a set of tabs of its own, with a
   name such as `icy-ridge` and a color of its own, and each window shows
   one. The space chip in the title bar, or atop the sidebar, lists the

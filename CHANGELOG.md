@@ -3,6 +3,11 @@
 QuaRex's releases. QuaRex began from GoRex 0.18.0, whose changelog is in
 GoRex's repository (si-mods/gorex).
 
+## 0.6.34
+
+* On Windows, Run Pane as Administrator keeps your coding agent. Claude Code, Codex and omp come back by themselves in the administrator's pane, in the same conversation and with the options they ran with, and again when you choose Run Pane as Standard User. The agent closes and reopens, so a task under way stops. An agent that ran without asking for permission comes back that way, with the administrator's rights. Any other program is offered with Run Again. On macOS and Linux the administrator is another user, root, without your sign-in or conversations, so there the pane still starts a shell only.
+* A pane that starts its shell again stays in its folder's group, and Run Pane as Standard User is in the Shell menu too.
+
 ## 0.6.33
 
 * On Ubuntu's GNOME the quake terminal drops from the top of the screen and slides in, and slides out again. It opened wherever the desktop had put its window, without sliding. On Wayland the terminal now shows in a transparent window that fills the screen's work area, so a click below it reaches the window under it; on X11 it is a dock's kind of window, so it can start above the screen. WSL is as before.

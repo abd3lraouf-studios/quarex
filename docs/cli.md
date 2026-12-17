@@ -193,7 +193,13 @@ Each is matched in this order, the first kind that matches winning:
   a pane of this machine's server). Run Pane as Standard User
   (`pane.unadmin`, or the pane's menu item chosen again) brings it back to
   the user. A program running in the pane ends: no running program
-  changes whom it runs as.
+  changes whom it runs as. On Windows, where the administrator is still
+  you, a coding agent that resumes by its conversation (Claude Code,
+  Codex, omp) comes back in the new shell, on its conversation and with
+  the options it ran with, both ways; any other program is offered in the
+  pane's Last run strip. Settings' Resume agents after a restart turns the
+  first off. On macOS and Linux the administrator is root, who has neither
+  your conversations nor your sign-in: the agent does not come along.
 - The app's actions `tab.new`, `pane.split.right` and `pane.split.down`
   (`quarex action run`, Lua's `quarex.invoke`, a keymap binding's `args`)
   take `host` (a saved host's name or id, or `local`), `profile` (what a

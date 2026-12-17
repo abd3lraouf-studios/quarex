@@ -3,6 +3,11 @@
 QuaRex's releases. QuaRex began from GoRex 0.18.0, whose changelog is in
 GoRex's repository (si-mods/gorex).
 
+## 0.6.33
+
+* On Ubuntu's GNOME the quake terminal drops from the top of the screen and slides in, and slides out again. It opened wherever the desktop had put its window, without sliding. On Wayland the terminal now shows in a transparent window that fills the screen's work area, so a click below it reaches the window under it; on X11 it is a dock's kind of window, so it can start above the screen. WSL is as before.
+* On Sway, and other Wayland desktops that let a panel sit above the windows, the quake terminal shows again. It stayed out of sight above the screen.
+
 ## 0.6.32
 
 * Open a picture and the others of its folder come with it, in a strip along the bottom with the one shown marked. Left and Right, or the arrows at the picture's sides, go from one to the next. `G` shows them all as a grid.
